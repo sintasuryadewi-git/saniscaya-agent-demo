@@ -449,15 +449,34 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .chk .pill{flex:none}
 .gi.n{background:var(--redsoft);color:var(--red)}
-@media (max-width:1180px){.studio{grid-template-columns:230px minmax(0,1fr);height:auto}.studio .stside{grid-column:1/-1;height:auto;max-height:none}.studio .stchat,.studio .stlist{height:620px}}
 @media (max-width:900px){
  .shell{grid-template-columns:1fr}
  .side.navside{position:static;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
  .sg{display:flex;gap:4px;margin:0}.sgl{display:none}.si{white-space:nowrap;width:auto;padding:7px 10px}.si .tx{overflow:visible}.si.home{margin:0;border:0;padding-top:7px}
  .content{padding:0 12px 40px}
- .studio{grid-template-columns:1fr}.studio .stlist{height:auto;max-height:220px}.studio .stchat{height:560px}
 }
 .sttabs button{padding:9px 8px;font-size:12.5px}
+/* studio responsif berbasis lebar konten */
+.content{container-type:inline-size}
+.studio .stside{overflow:hidden}
+.studio .stside .panel{flex:1;min-height:0;overflow-y:auto}
+.sttabs{display:flex;flex-wrap:wrap;overflow:visible!important;gap:2px;border-bottom:1px solid var(--line)}
+.sttabs button{flex:1 1 auto;text-align:center;padding:9px 3px;font-size:12px;white-space:nowrap}
+.stchat .chathead b{display:block;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stchat .chathead .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aierr{display:block;flex-basis:100%;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container (max-width:1180px){
+ .studio{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;height:auto}
+ .studio .stlist{grid-column:1/-1;height:auto;max-height:none}
+ .studio .stlist .ch{display:none}
+ .studio .stlist .tlist{display:flex;overflow-x:auto;gap:0}
+ .studio .stlist .titem{min-width:240px;max-width:260px;border-right:1px solid var(--line)}
+ .studio .stchat,.studio .stside{height:600px;grid-column:auto}
+}
+@container (max-width:760px){
+ .studio{grid-template-columns:1fr}
+ .studio .stchat{height:560px}.studio .stside{height:auto;max-height:640px}
+}
 </style>
 </head>
 <body>
@@ -2084,10 +2103,10 @@ function studioInit(){S.studio={};['jasa','retail'].forEach(function(d){S.studio
 function ST(){return S.studio[S.dna]}
 function conv(id){return ST().convs.filter(function(c){return c.id===id})[0]}
 function studioPend(){if(!S.studio)return 0;var n=0;ST().convs.forEach(function(c){c.approvals&&c.approvals.forEach(function(a){if(a.st==='pending')n++})});return n}
-function aiPill(){var s=S.ai.st;return s==='live'?pill('● Live AI · '+(S.ai.model||'Claude').replace('anthropic/',''),'p-ok'):s==='cek'?pill('Menghubungkan AI…','p-gray'):'<span title="'+esc(S.ai.err||'')+'">'+pill('Mode cadangan (tanpa AI)','p-warn')+'</span>'+(S.ai.err?' <span class="small muted">'+esc(String(S.ai.err).slice(0,90))+'</span>':'')}
+function aiPill(){var s=S.ai.st;return s==='live'?pill('● Live AI · '+(S.ai.model||'Claude').replace('anthropic/',''),'p-ok'):s==='cek'?pill('Menghubungkan AI…','p-gray'):'<span title="'+esc(S.ai.err||'')+'">'+pill('Mode cadangan (tanpa AI)','p-warn')+'</span>'}
 function vStudio(){var T=ST(),c=conv(T.sel)||T.convs[0],X=D(),pend=studioPend();T.sel=c.id;
  var h=head('Sales AI · Live','✨ Sales Agent Studio','Uji langsung kecerdasan agent: berperanlah sebagai lead atau pelanggan, pantau cara agent berpikir & mengecek ERP, beri instruksi, setujui keputusan penting, atau ambil alih percakapan kapan saja.');
- h+='<div class="stbar card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+aiPill()+'<span class="small muted">Mode DNA: <b>'+(S.dna==='jasa'?'Jasa / Proyek':'Retail / Distribusi')+'</b> · data ERP & guardrail ikut mode</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill p-info">'+T.convs.length+' percakapan</span>'+(pend?'<span class="pill p-warn">'+pend+' menunggu persetujuan</span>':'')+'<button class="btn pri" data-act="stNew">🎭 Simulasi baru</button></div></div>';
+ h+='<div class="stbar card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+aiPill()+'<span class="small muted">Mode DNA: <b>'+(S.dna==='jasa'?'Jasa / Proyek':'Retail / Distribusi')+'</b> · data ERP & guardrail ikut mode</span>'+(S.ai.st==='off'&&S.ai.err?'<span class="aierr" title="'+esc(S.ai.err)+'">⚠️ '+esc(S.ai.err)+'</span>':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill p-info">'+T.convs.length+' percakapan</span>'+(pend?'<span class="pill p-warn">'+pend+' menunggu persetujuan</span>':'')+'<button class="btn pri" data-act="stNew">🎭 Simulasi baru</button></div></div>';
  var list='<div class="card col stlist"><div class="ch" style="margin:0;padding:12px 12px 8px"><h3>Console percakapan</h3></div><div class="tlist">'+T.convs.map(function(x){var last=x.msgs[x.msgs.length-1]||{t:'(belum ada pesan)'};var sc={'AI menjawab':'p-ok','Menunggu persetujuan':'p-warn','Diambil alih':'p-info','Selesai':'p-gray','AI mengetik…':'p-teal','Simulasi':'p-teal'}[x.status]||'p-gray';return '<div class="titem '+(x===c?'on':'')+'" data-act="stSel" data-id="'+x.id+'"><div class="av">'+x.p.ico+'</div><div style="min-width:0;flex:1"><span class="tn">'+esc(x.name)+(x.unread?'<span class="dotun"></span>':'')+'</span><div style="display:flex;gap:5px;align-items:center;margin:2px 0;flex-wrap:wrap">'+pill(x.status,sc)+(x.mine?pill('Anda','p-gray'):'')+'<span class="small" style="font-weight:800;margin-left:auto">'+x.score+'</span></div><div class="ts">'+esc(strip(last.t))+'</div></div></div>'}).join('')+'</div></div>';
  var msgs=c.msgs.map(function(m,i){return stMsg(m,i,c)}).join('')+(c.typing?'<div class="typing"><span></span><span></span><span></span></div>':'');
  var hints=c.p.hint&&!c.human?'<div class="sthint">'+c.p.hint.map(function(t,i){return '<button class="chip cust" data-act="stHint" data-i="'+i+'">💬 '+esc(t)+'</button>'}).join('')+'</div>':'';
