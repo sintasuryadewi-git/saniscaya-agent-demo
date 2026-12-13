@@ -3,167 +3,434 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saniscaya AI Agent — Sales agent yang paham ERP Anda</title>
-<meta name="description" content="AI sales agent yang menjawab lead di WhatsApp, menyusun penawaran dari data ERP, dan menjaga margin — untuk bisnis retail/distribusi dan jasa/proyek.">
+<title>Saniscaya AI Agent | AI Sales & Business Automation untuk Bisnis Indonesia</title>
+<meta name="description" content="Bantu bisnis melayani pelanggan lebih cepat dan mengotomasi proses penjualan dengan Saniscaya AI Agent. Terhubung dengan data bisnis, ERP, dan workflow operasional.">
+<link rel="canonical" href="https://saniscaya-agent-demo.vercel.app/">
+<meta name="theme-color" content="#101a3d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Saniscaya AI Agent">
+<meta property="og:title" content="Saniscaya AI Agent — AI-Powered Business Operations Partner">
+<meta property="og:description" content="AI agent yang menghubungkan percakapan pelanggan dengan data, aturan, dan workflow bisnis Anda. Coba live demo-nya.">
+<meta property="og:url" content="https://saniscaya-agent-demo.vercel.app/">
+<meta property="og:image" content="https://saniscaya-agent-demo.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Saniscaya AI Agent: percakapan pelanggan yang terhubung dengan data stok, harga, dan penawaran">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saniscaya AI Agent — AI Sales & Business Automation">
+<meta name="twitter:description" content="Layani lebih banyak pelanggan tanpa menambah beban tim. Terhubung dengan data & aturan bisnis Anda.">
+<meta name="twitter:image" content="https://saniscaya-agent-demo.vercel.app/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233340c4'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Saniscaya AI Agent","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI agent untuk penjualan dan operasional bisnis yang terhubung dengan data, aturan, dan workflow perusahaan.","publisher":{"@type":"Organization","name":"Saniscaya Studio"},"inLanguage":"id"}</script>
 <style>
-:root{--ink:#0f1630;--ink2:#344054;--muted:#667085;--line:#e4e7ec;--bg:#f6f7fb;--brand:#3340c4;--brand2:#2a35a6;--brandsoft:#eef0ff;--teal:#0f9d8f;--green:#12a150;--amber:#c27a12;--red:#d92d20;--bub:#dcf8c6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}h1,h2,h3,p{margin:0}
-.w{max-width:1180px;margin:0 auto;padding:0 22px}
-nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.top .w{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800}
-.links{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2)}
-.links a{text-decoration:none}.links a:hover{color:var(--brand)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px)}
-.bp{background:var(--brand);color:#fff;box-shadow:0 8px 24px rgba(51,64,196,.28)}.bp:hover{background:var(--brand2)}
-.bs{background:#fff;color:var(--ink);border-color:var(--line)}
-.bsm{padding:9px 14px;font-size:13.5px}
-.hero{background:radial-gradient(1200px 500px at 85% -10%,#e7eaff 0,transparent 60%),radial-gradient(700px 400px at 0% 10%,#e3f7f4 0,transparent 60%);padding:64px 0 56px}
-.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink2)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(18,161,80,.15)}
-h1{font-size:46px;line-height:1.1;letter-spacing:-.03em;margin:16px 0 16px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--ink2);max-width:560px}
-.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--muted);font-weight:600}
-.phone{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px rgba(15,22,48,.14);overflow:hidden}
-.ph-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#075e54;color:#fff}
-.ph-h .av{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-weight:800}
-.ph-b{background:#efeae2;padding:14px;height:380px;overflow:hidden;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(0,0,0,.03) 1px,transparent 1px);background-size:14px 14px}
-.m{max-width:84%;padding:8px 11px;border-radius:10px;font-size:13.5px;box-shadow:0 1px .5px rgba(0,0,0,.1);animation:pop .3s ease}
-.m.c{background:#fff;align-self:flex-start}.m.a{background:var(--bub);align-self:flex-end}
-.m.s{align-self:center;background:#fff8e1;color:#7a5b00;font-size:11.5px;font-weight:700;border-radius:8px;max-width:95%}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.ph-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);align-items:center}
-.ph-f .chip{background:var(--brandsoft);color:var(--brand);border-radius:99px;padding:3px 9px;font-weight:800}
-section{padding:72px 0}
-.sh{max-width:720px;margin-bottom:34px}
-.k{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
-h2{font-size:34px;letter-spacing:-.02em;line-height:1.18;margin:8px 0 10px}
-.sub{color:var(--ink2);font-size:16.5px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.card h3{font-size:17px;margin:10px 0 6px}.card p{color:var(--ink2);font-size:14.5px}
-.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--brandsoft)}
-.pain .card{border-left:4px solid #f5a524}
-.alt{background:var(--bg)}
-.dna{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
-.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
-.seg button{border:0;background:transparent;border-radius:9px;padding:9px 14px;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--ink);color:#fff}
-.dl{display:grid;gap:10px}.dl div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.dl b{display:block}
-.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;counter-reset:f}
-.flow .card{padding:16px;position:relative}.flow .card:before{counter-increment:f;content:counter(f);position:absolute;top:12px;right:14px;font-weight:800;color:#c9cff3;font-size:22px}
-.flow b{display:block;margin:8px 0 4px;font-size:14.5px}.flow span{font-size:13px;color:var(--ink2)}
-.guard{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.g i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#e8f8ee;color:#0b6b35;font-weight:800;flex:none}
-.chs{display:flex;flex-wrap:wrap;gap:10px}.chs span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
-.phase .card{border-top:4px solid var(--brand)}.phase .t{font-size:12.5px;font-weight:800;color:var(--teal)}
-.final{background:linear-gradient(135deg,#1b2566,#3340c4 55%,#0f9d8f);color:#fff;border-radius:24px;padding:44px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
-.final h2{color:#fff;margin:0 0 6px}.final p{opacity:.9}
-.final .bs{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
-footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
-.note{font-size:12.5px;color:var(--muted);margin-top:12px}
-.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mini a{font-size:13px;font-weight:700;color:var(--brand);text-decoration:none;background:var(--brandsoft);border-radius:99px;padding:6px 12px}
-@media (max-width:980px){.hero .w,.dna,.grid2{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}.links{display:none}h1{font-size:36px}}
-@media (max-width:600px){.grid3,.grid4,.flow,.guard{grid-template-columns:1fr}h1{font-size:31px}h2{font-size:27px}section{padding:52px 0}.final{padding:28px}.hero{padding:40px 0}.ph-b{height:340px}}
+:root{--ink:#0b1226;--ink2:#2f3a52;--muted:#5f6b80;--line:#e3e7ee;--line2:#eef1f5;--bg:#f6f7fa;--brand:#3340c4;--brand2:#2632a6;--brandsoft:#eef0ff;--teal:#0f8f83;--tealsoft:#e6f5f3;--green:#12a150;--greensoft:#e9f7ef;--amber:#b86e0b;--ambersoft:#fdf4e6;--red:#c4321f;--redsoft:#fcecea;--navy:#0e1738;--r:16px}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}a{color:inherit}img,svg{max-width:100%}
+:focus-visible{outline:3px solid #8e98f0;outline-offset:2px;border-radius:6px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99}.skip:focus{left:12px}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line2)}
+.nav .w{display:flex;align-items:center;gap:22px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.logo small{display:block;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.menu{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2)}
+.menu a{text-decoration:none;padding:6px 0}.menu a:hover{color:var(--brand)}
+.navcta{display:flex;gap:8px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;font-family:inherit;line-height:1.2}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.bp{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(51,64,196,.22)}.bp:hover{background:var(--brand2)}
+.bs{background:#fff;color:var(--ink);border-color:var(--line)}.bs:hover{border-color:#c8cfdb;background:#fafbfc}
+.sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+/* type */
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--brand);text-transform:uppercase}
+h1{font-size:46px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+h2{font-size:38px;line-height:1.15;letter-spacing:-.025em;font-weight:800}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.lead{font-size:18.5px;color:var(--ink2)}
+.sub{font-size:17px;color:var(--ink2);max-width:680px}
+.sh{max-width:760px;margin-bottom:40px}.sh h2{margin:10px 0 14px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+section{padding:96px 0}.alt{background:var(--bg)}
+/* hero */
+.hero{padding:72px 0 80px;background:linear-gradient(180deg,#f7f8fc 0,#fff 100%);border-bottom:1px solid var(--line2)}
+.hero .w{display:grid;grid-template-columns:1.08fr 1fr;gap:52px;align-items:center}
+.hero h1{margin:16px 0 20px}
+.support{margin-top:16px;font-weight:700;color:var(--ink);display:flex;gap:10px;align-items:center}
+.support:before{content:"";width:28px;height:2px;background:var(--brand);display:inline-block}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.ind{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;padding:0;list-style:none;font-size:13.5px;font-weight:600;color:var(--muted)}
+.ind li{display:flex;gap:8px;align-items:center}
+.ind i{width:18px;height:18px;border-radius:50%;background:var(--greensoft);color:var(--green);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900}
+/* hero product visual */
+.pv{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px rgba(14,23,56,.12),0 2px 6px rgba(14,23,56,.05);overflow:hidden}
+.pvbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--muted);font-weight:600}
+.pvbar span{width:9px;height:9px;border-radius:50%;background:#e3e7ee}
+.pvbar b{margin-left:8px;color:var(--ink2)}
+.pvgrid{display:grid;grid-template-columns:1.05fr .95fr;min-height:400px}
+.pvchat{padding:16px;background:#f4f5f8;display:flex;flex-direction:column;gap:9px;border-right:1px solid var(--line2)}
+.pvlbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#8a94a6;text-transform:uppercase;margin-bottom:2px}
+.bub{max-width:92%;padding:9px 11px;border-radius:12px;font-size:12.8px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.bub.on{opacity:1;transform:none}
+.bub.c{background:#fff;border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
+.bub.a{background:var(--brand);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.bub.a small{display:block;opacity:.75;font-size:10.5px;margin-bottom:2px;font-weight:700}
+.pvdash{padding:16px;display:flex;flex-direction:column;gap:10px}
+.dc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;opacity:.35;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.dc.on{opacity:1;border-color:#cdd3f5;box-shadow:0 4px 14px rgba(51,64,196,.08)}
+.dc h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a94a6;margin-bottom:6px;display:flex;justify-content:space-between}
+.row{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0;gap:8px}.row b{font-weight:700}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px}
+.t-ok{background:var(--greensoft);color:#0b6b35}.t-warn{background:var(--ambersoft);color:var(--amber)}.t-info{background:var(--brandsoft);color:var(--brand)}
+.pvnote{font-size:11px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--line2);background:#fcfcfd}
+/* cards */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card p{color:var(--ink2);font-size:15px;margin-top:8px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brandsoft);color:var(--brand);margin-bottom:14px}
+.ico svg{width:22px;height:22px}
+.prob .ico{background:var(--ambersoft);color:var(--amber)}
+/* pillars */
+.pill3{position:relative}
+.pill3 .card{position:relative;padding:28px}
+.pnum{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+.pill3 h3{font-size:21px;margin:6px 0 2px}
+.pill3 ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px;color:var(--ink2)}
+.pill3 li{display:flex;gap:8px}.pill3 li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--brand);margin-top:8px}
+/* flow */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;position:relative}
+.flow:before{content:"";position:absolute;left:7%;right:7%;top:27px;height:2px;background:linear-gradient(90deg,var(--brand),var(--teal))}
+.flow li{position:relative;text-align:center;padding:0 8px}
+.fdot{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:#fff;border:2px solid #cfd5f6;display:grid;place-items:center;color:var(--brand);transition:transform .3s,background .3s,border-color .3s}
+.fdot svg{width:24px;height:24px}
+.flow li.act .fdot{background:var(--brand);border-color:var(--brand);color:#fff;transform:translateY(-3px)}
+.flow b{display:block;font-size:14.5px;line-height:1.3}
+.flow span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.fnum{font-size:11px;font-weight:800;color:#97a0b3;letter-spacing:.08em}
+/* tabs use cases */
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;gap:4px;margin-bottom:26px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;border-radius:10px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--muted);cursor:pointer;font-family:inherit}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.uc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.uc h3{font-size:26px;letter-spacing:-.02em;margin:8px 0 12px}
+.uclist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;padding:0;list-style:none}
+.uclist li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;font-weight:600}
+.uclist li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:7px;background:var(--brandsoft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800}
+.mock{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(14,23,56,.08)}
+.mock h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a94a6;margin-bottom:10px}
+.mt{width:100%;border-collapse:collapse;font-size:13px}
+.mt th{text-align:left;font-size:11px;color:#8a94a6;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mt td{padding:8px;border-bottom:1px solid var(--line2)}.mt .n{text-align:right;white-space:nowrap}
+/* governance */
+.gov{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}
+.gcap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.gc{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.gc .ico{width:36px;height:36px;margin:0;flex:none;border-radius:10px}.gc .ico svg{width:18px;height:18px}
+.gc b{display:block;font-size:14.5px}.gc span{font-size:13px;color:var(--muted)}
+.quote{margin-top:24px;border-left:3px solid var(--brand);padding:6px 0 6px 16px;font-weight:700;font-size:16.5px}
+.dash{display:grid;gap:14px}
+.ap{display:flex;gap:12px;align-items:flex-start;border:1px solid #f3d9a8;background:#fffaf0;border-radius:14px;padding:14px}
+.apb{display:flex;gap:8px;margin-top:10px}
+.mini{font-size:12px;border-radius:8px;padding:6px 10px;font-weight:700;border:1px solid var(--line);background:#fff}
+.mini.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.log time{color:#8a94a6;font-variant-numeric:tabular-nums;font-size:12px}
+/* integrations */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px;font-size:13px;color:var(--muted);font-weight:600}
+.legend span{display:flex;gap:6px;align-items:center}
+.st{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.st-demo{background:var(--greensoft);color:#0b6b35}.st-conf{background:var(--brandsoft);color:var(--brand)}.st-plan{background:#f0f1f4;color:#5f6b80}
+.ig h3{font-size:15px;margin-bottom:12px}
+.ig ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ig li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:10px;background:#fcfcfd}
+.feat{border-color:#cdd3f5;background:linear-gradient(180deg,#fff,#f8f9ff)}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:r;position:relative}
+.road .card{position:relative;padding-top:30px}
+.road .card:before{counter-increment:r;content:"0" counter(r);position:absolute;top:-14px;left:24px;background:var(--navy);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:4px 10px}
+.road ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px;color:var(--ink2)}
+.road li:before{content:"✓ ";color:var(--green);font-weight:800}
+.road .card:nth-child(1){border-top:3px solid #9aa3ef}.road .card:nth-child(2){border-top:3px solid var(--brand)}.road .card:nth-child(3){border-top:3px solid var(--navy)}
+/* offering */
+.off{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.oc{display:flex;flex-direction:column;padding:32px;border-radius:20px}
+.oc .k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.oc h3{font-size:24px;margin:8px 0 6px;letter-spacing:-.02em}
+.oc .tl{font-size:16px;font-weight:600;color:var(--ink2)}
+.oc ul{list-style:none;margin:20px 0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.oc li{display:flex;gap:10px}.oc li:before{content:"✓";font-weight:900;color:var(--brand)}
+.oc .fit{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.oc .btn{margin-top:18px;align-self:flex-start}
+.oc.b{background:var(--navy);color:#fff;border:1px solid var(--navy)}.oc.b .tl,.oc.b .fit{color:#c5cbe0}.oc.b .fit{border-color:#26305a}.oc.b li:before{color:#8fe0d6}.oc.b .k{color:#8fe0d6}
+.oc.a{background:#fff;border:1px solid var(--line)}.oc.a .k{color:var(--brand)}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:16.5px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:16px;font-size:24px;font-weight:400;color:var(--brand);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+summary:hover{color:var(--brand)}
+details p{padding:0 40px 20px 0;color:var(--ink2);font-size:15.5px}
+/* consult */
+.cons{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start}
+form{display:grid;gap:14px}
+label{font-size:13.5px;font-weight:700;display:grid;gap:6px}
+input,select,textarea{font-family:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:3px solid #dfe3ff}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fnote{font-size:12.5px;color:var(--muted)}
+.fmsg{display:none;border-radius:10px;padding:12px 14px;font-size:14px}
+.fmsg.show{display:block}.fmsg.warn{background:var(--ambersoft);color:#7a4a05}.fmsg.ok{background:var(--greensoft);color:#0b6b35}
+/* final */
+.final{background:var(--navy);color:#fff;border-radius:28px;padding:64px 56px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+.final h2{color:#fff;font-size:40px}.final p{color:#c5cbe0;font-size:17px;margin-top:14px}
+.final .ctas{justify-content:flex-end;margin:0}
+.final .bp{background:#fff;color:var(--navy);box-shadow:none}.final .bp:hover{background:#eef0ff}
+.final .bs{background:transparent;color:#fff;border-color:#3a4677}.final .bs:hover{background:#16224d}
+footer{padding:40px 0 48px;border-top:1px solid var(--line2);margin-top:96px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+footer b{color:var(--ink)}
+.disc{font-size:12.5px;color:var(--muted);margin-top:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.bub,.dc{opacity:1;transform:none}}
+@media (max-width:1060px){.menu{display:none}h1{font-size:40px}.hero .w,.gov,.cons,.uc{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.final{grid-template-columns:1fr}.final .ctas{justify-content:flex-start}
+ .flow{grid-template-columns:1fr;gap:0;max-width:560px}.flow:before{left:27px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:linear-gradient(180deg,var(--brand),var(--teal))}
+ .flow li{display:grid;grid-template-columns:56px 1fr;gap:16px;text-align:left;padding:0 0 22px}.fdot{margin:0}.flow li>div{padding-top:6px}}
+@media (max-width:700px){.w{padding:0 18px}section{padding:68px 0}h1{font-size:34px}h2{font-size:28px}.lead{font-size:16.5px}.g4,.g3,.g2,.road,.off,.gcap,.uclist,.f2{grid-template-columns:1fr}
+ .pvgrid{grid-template-columns:1fr}.pvchat{border-right:0;border-bottom:1px solid var(--line2)}.hero{padding:44px 0 56px}.ctas .btn{width:100%}.navcta .bs{display:none}
+ .final{padding:40px 24px;border-radius:20px}.final h2{font-size:28px}.road{gap:28px}.oc{padding:24px}.tabs{display:flex}.tabs button{flex:1}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="w"><a class="logo" href="/"><span class="mark">S</span>Saniscaya AI Agent</a><div class="links"><a href="#masalah">Masalah</a><a href="#cara">Cara kerja</a><a href="#dna">Retail & Jasa</a><a href="#kontrol">Kontrol</a><a href="#mulai">Implementasi</a></div><a class="btn bp bsm" href="/app/studio?mode=jasa">Masuk demo →</a></div></nav>
-
-<header class="hero"><div class="w">
- <div>
-  <span class="eyebrow"><span class="dot"></span> AI Sales Agent + ERP · demo interaktif</span>
-  <h1>Sales agent yang <em>paham stok, harga, tim, dan tagihan</em> bisnis Anda.</h1>
-  <p class="lead">Saniscaya menjawab lead di WhatsApp dalam hitungan detik, menyusun penawaran dari data ERP yang sebenarnya, menjaga margin dengan guardrail, dan meneruskan deal sampai proyek, invoice, dan kas masuk.</p>
-  <div class="cta"><a class="btn bp" href="/app/studio?mode=jasa">✨ Coba sales agent</a><a class="btn bs" href="/app/leads?mode=jasa">Lihat alur end-to-end</a></div>
-  <div class="trust"><span>⚡ Respons &lt; 1 menit, 24 jam</span><span>🛡️ Diskon & kredit dijaga guardrail</span><span>👤 Manusia tetap memegang keputusan</span></div>
- </div>
- <div class="phone" aria-label="Contoh percakapan agent">
-  <div class="ph-h"><span class="av">S</span><div><b>Sani · Sales Agent</b><div style="font-size:12px;opacity:.85">online · membalas otomatis</div></div></div>
-  <div class="ph-b" id="phb"></div>
-  <div class="ph-f"><span class="chip">🧠 cek ERP</span><span id="phs">Menunggu pesan…</span></div>
- </div>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="nav"><div class="w">
+ <a class="logo" href="/" aria-label="Saniscaya AI Agent — beranda"><span class="mark" aria-hidden="true">S</span><span>Saniscaya AI Agent<small>by Saniscaya Studio</small></span></a>
+ <nav class="menu" aria-label="Navigasi utama"><a href="#solusi">Solusi</a><a href="#cara-kerja">Cara Kerja</a><a href="#use-case">Use Case</a><a href="#kontrol">Kontrol</a><a href="#penawaran">Penawaran</a><a href="#faq">FAQ</a></nav>
+ <div class="navcta"><a class="btn bs sm" href="#konsultasi" data-track="consult_click" data-loc="nav">Konsultasi</a><a class="btn bp sm" href="/app/studio" data-track="demo_click" data-loc="nav">Coba Live Demo</a></div>
 </div></header>
 
-<section id="masalah"><div class="w">
- <div class="sh"><span class="k">Masalah yang dikenal setiap pemilik bisnis</span><h2>Penjualan bocor bukan karena kurang lead.</h2><p class="sub">Tetapi karena jeda — antara chat masuk dan jawaban, antara janji sales dan kapasitas tim, antara proyek selesai dan tagihan dibayar.</p></div>
- <div class="grid4 pain">
-  <div class="card"><div class="ico">⏳</div><h3>Lead dingin sebelum dibalas</h3><p>Chat masuk malam atau akhir pekan baru dijawab besok. Pembeli sudah bertanya ke pesaing.</p></div>
-  <div class="card"><div class="ico">📄</div><h3>Penawaran makan waktu berhari-hari</h3><p>Hitung RAB, cek harga, cari template — proposal sering terlambat dan tidak konsisten.</p></div>
-  <div class="card"><div class="ico">🤝</div><h3>Janji melebihi kapasitas</h3><p>Sales menjanjikan tenaga, armada, atau stok yang ternyata sudah terpakai. Margin ikut tergerus diskon.</p></div>
-  <div class="card"><div class="ico">💸</div><h3>Tagihan tercecer</h3><p>Invoice terlambat terbit, pembayaran sebagian & potongan PPh sulit dicocokkan, piutang menumpuk.</p></div>
+<main id="main">
+<!-- 01 HERO -->
+<section class="hero" aria-labelledby="h-hero"><div class="w">
+ <div>
+  <p class="eyebrow">AI Sales Agent · Business Automation</p>
+  <h1 id="h-hero">Bisnis Anda Bisa Melayani Lebih Banyak Pelanggan. Tanpa Harus Menambah Beban Tim.</h1>
+  <p class="lead">Kenalkan Saniscaya AI Agent — asisten bisnis berbasis AI yang membantu merespons pelanggan, memahami produk dan harga, menyiapkan penawaran, hingga mendukung proses transaksi dengan data dan aturan bisnis Anda.</p>
+  <p class="support">Bukan sekadar chatbot. AI yang memahami bagaimana bisnis Anda bekerja.</p>
+  <div class="ctas"><a class="btn bp" href="/app/studio" data-track="demo_click" data-loc="hero">Coba Live Demo <span aria-hidden="true">→</span></a><a class="btn bs" href="#konsultasi" data-track="consult_click" data-loc="hero">Konsultasikan Kebutuhan Bisnis Anda</a></div>
+  <ul class="ind"><li><i aria-hidden="true">✓</i>Terhubung dengan data bisnis</li><li><i aria-hidden="true">✓</i>Keputusan penting tetap dalam kendali manusia</li><li><i aria-hidden="true">✓</i>Bisa dicoba langsung, tanpa daftar</li></ul>
  </div>
-</div></section>
-
-<section id="cara" class="alt"><div class="w">
- <div class="sh"><span class="k">Cara kerja</span><h2>Satu agent, tersambung ke seluruh alur bisnis.</h2><p class="sub">Agent tidak menebak. Sebelum menjawab, ia membaca rate card, stok, kapasitas tim, CRM, dan piutang — lalu memeriksa guardrail Anda.</p></div>
- <div class="flow">
-  <div class="card"><div class="ico">🎯</div><b>Cari & nilai lead</b><span>Berburu calon klien, memberi skor dan alasannya.</span></div>
-  <div class="card"><div class="ico">💬</div><b>Jawab di semua kanal</b><span>Beberapa nomor WA, email, web, marketplace.</span></div>
-  <div class="card"><div class="ico">🧾</div><b>Susun penawaran</b><span>Proposal, RAB, katalog, harga tier — siap PDF.</span></div>
-  <div class="card"><div class="ico">✅</div><b>Minta persetujuan</b><span>Diskon & komitmen di atas batas lewat manusia.</span></div>
-  <div class="card"><div class="ico">🏗️</div><b>Jalankan order/proyek</b><span>Tim, armada, timeline, grup WA tim otomatis.</span></div>
-  <div class="card"><div class="ico">💰</div><b>Tagih & cocokkan</b><span>Invoice e-sign, kirim WA, rekonsiliasi bank.</span></div>
- </div>
-</div></section>
-
-<section id="dna"><div class="w">
- <div class="sh"><span class="k">Satu agent, dua DNA</span><h2>Berperilaku sesuai cara bisnis Anda menghasilkan uang.</h2><p class="sub">Agent yang sama menyesuaikan diri: menghitung stok & harga tier untuk retail, atau kapasitas tim, RAB & termin untuk jasa.</p></div>
- <div class="dna">
-  <div><div class="seg"><button class="on" data-d="jasa">🏗️ Jasa / Proyek</button><button data-d="retail">🏪 Retail / Distribusi</button></div><div class="mini" id="dnaLinks"></div></div>
-  <div class="card"><div class="dl" id="dnaList"></div></div>
- </div>
-</div></section>
-
-<section id="kontrol" class="alt"><div class="w">
- <div class="grid2">
-  <div><span class="k">Kontrol di tangan Anda</span><h2>AI yang cepat, tetapi tidak liar.</h2><p class="sub">Setiap jawaban bisa dilacak: niat yang terbaca, data yang dicek, aturan yang dipakai. Anda bisa memberi instruksi, menyetujui, atau mengambil alih percakapan kapan saja.</p>
-   <div class="mini"><a href="/app/studio?mode=jasa">Lihat panel "cara agent berpikir" →</a><a href="/app/setting?mode=jasa">Aturan & persetujuan →</a></div></div>
-  <div class="guard">
-   <div class="g"><i>✓</i><div><b>Margin minimum</b><div style="font-size:13.5px;color:var(--ink2)">Harga di bawah batas otomatis ditahan.</div></div></div>
-   <div class="g"><i>✓</i><div><b>Batas diskon</b><div style="font-size:13.5px;color:var(--ink2)">Di atas batas → minta persetujuan atasan.</div></div></div>
-   <div class="g"><i>✓</i><div><b>Kapasitas & stok riil</b><div style="font-size:13.5px;color:var(--ink2)">Tidak menjanjikan yang tidak tersedia.</div></div></div>
-   <div class="g"><i>✓</i><div><b>Limit kredit & tunggakan</b><div style="font-size:13.5px;color:var(--ink2)">Order kredit dicek ke piutang.</div></div></div>
-   <div class="g"><i>✓</i><div><b>Ambil alih kapan saja</b><div style="font-size:13.5px;color:var(--ink2)">Tim membalas, agent tetap mencatat.</div></div></div>
-   <div class="g"><i>✓</i><div><b>Jejak audit</b><div style="font-size:13.5px;color:var(--ink2)">Semua tindakan agent tercatat.</div></div></div>
+ <figure class="pv" style="margin:0" aria-label="Ilustrasi: percakapan pelanggan yang terhubung dengan dashboard bisnis">
+  <div class="pvbar"><span></span><span></span><span></span><b>Saniscaya AI Agent · Distribusi</b></div>
+  <div class="pvgrid">
+   <div class="pvchat" aria-hidden="true"><div class="pvlbl">Percakapan pelanggan</div>
+    <div class="bub c" data-s="0">Halo, gula aren cair 1L ada? Saya butuh 35 dus, kirim ke Surabaya.</div>
+    <div class="bub a" data-s="2"><small>AI Agent</small>Ada, Kak 🙏 Untuk 35 dus berlaku harga distributor Rp510.000/dus. Total Rp17.850.000, ongkir Surabaya gratis.</div>
+    <div class="bub c" data-s="3">Bisa diskon 10%?</div>
+    <div class="bub a" data-s="4"><small>AI Agent</small>Untuk diskon 10% saya konfirmasikan dulu ke atasan ya, Kak. Saya kabari secepatnya.</div>
+   </div>
+   <div class="pvdash"><div class="pvlbl">Data & aturan bisnis</div>
+    <div class="dc" data-s="1"><h4>Stok gudang <span class="tag t-ok">Cukup</span></h4><div class="row"><span>Gula Aren Cair 1L</span><b>140 dus</b></div><div class="row"><span>Diminta</span><b>35 dus</b></div></div>
+    <div class="dc" data-s="2"><h4>Harga & penawaran <span class="tag t-info">Tier distributor</span></h4><div class="row"><span>35 × Rp510.000</span><b>Rp17.850.000</b></div><div class="row"><span>Ongkir Surabaya</span><b>Gratis</b></div></div>
+    <div class="dc" data-s="4"><h4>Persetujuan <span class="tag t-warn">Menunggu</span></h4><div class="row"><span>Diskon 10% &gt; batas 5%</span><b>Ke manajer</b></div><div class="row"><span>Margin setelah diskon</span><b>Di bawah minimum</b></div></div>
+   </div>
   </div>
+  <figcaption class="pvnote">Ilustrasi dengan data contoh fiktif — coba percakapan yang sesungguhnya di live demo.</figcaption>
+ </figure>
+</div></section>
+
+<!-- 02 PROBLEM -->
+<section aria-labelledby="h-prob"><div class="w">
+ <div class="sh reveal"><p class="eyebrow">Tantangan</p><h2 id="h-prob">Bisnis Berkembang, Tetapi Proses Kerjanya Masih Terlalu Bergantung pada Manusia.</h2><p class="sub">Semakin banyak pelanggan, semakin banyak pekerjaan yang harus ditangani. Tim sales harus membalas pesan, mengecek stok, menghitung harga, membuat penawaran, dan melakukan follow-up.</p></div>
+ <div class="g4 prob">
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Pelanggan Menunggu Terlalu Lama</h3><p>Pesan yang masuk saat tim sibuk atau di luar jam kerja baru dibalas berjam-jam kemudian — sementara pelanggan sudah bertanya ke tempat lain.</p></article>
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Membuat Penawaran Membutuhkan Banyak Waktu</h3><p>Mencari harga terbaru, menghitung volume dan diskon, lalu menyusun dokumen — dikerjakan ulang untuk setiap permintaan.</p></article>
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h13l5 5-5 5H3z"/><path d="M8 12h4"/></svg></div><h3>Penjualan Tidak Selalu Sejalan dengan Kondisi Operasional</h3><p>Janji kepada pelanggan dibuat tanpa melihat stok, kapasitas tim, atau batas margin — masalahnya baru terasa setelah deal.</p></article>
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="5" rx="1"/><rect x="4" y="11" width="16" height="5" rx="1"/><path d="M8 20h8"/></svg></div><h3>Administrasi Penjualan Menumpuk</h3><p>Mencatat lead, memperbarui status, membuat invoice, dan mengingatkan pembayaran menyita waktu yang seharusnya dipakai untuk menjual.</p></article>
  </div>
 </div></section>
 
-<section><div class="w">
- <div class="sh"><span class="k">Kanal & integrasi</span><h2>Bekerja di tempat pelanggan Anda sudah berada.</h2></div>
- <div class="chs"><span>🟢 Multi nomor WhatsApp</span><span>✉️ Email</span><span>💻 Live chat web</span><span>✈️ Telegram</span><span>💼 LinkedIn</span><span>📑 Portal tender</span><span>🛍️ Shopee & TikTok Shop</span><span>🧩 ERP (Odoo)</span><span>🏦 Mutasi bank</span><span>✍️ E-sign & e-meterai</span></div>
-</div></section>
-
-<section id="mulai" class="alt"><div class="w">
- <div class="sh"><span class="k">Implementasi bertahap</span><h2>Mulai dari sales, tumbuh ke seluruh operasi.</h2><p class="sub">Tidak perlu mengganti semua sistem sekaligus. Nilai terlihat sejak bulan pertama.</p></div>
- <div class="grid3 phase">
-  <div class="card"><div class="t">Tahap 1 · pilot 30 hari</div><h3>Sales agent di WhatsApp</h3><p>Satu lini bisnis, rate card & data pelanggan, guardrail diskon, persetujuan via WA, laporan mingguan.</p></div>
-  <div class="card"><div class="t">Tahap 2 · bulan 2–3</div><h3>Penawaran & CRM</h3><p>Proposal/RAB otomatis, pipeline CRM, lead hunter, integrasi ERP untuk stok/kapasitas & piutang.</p></div>
-  <div class="card"><div class="t">Tahap 3 · bulan 4+</div><h3>Operasi end-to-end</h3><p>Onboarding proyek, SDM & payroll, invoice e-sign, rekonsiliasi bank, dokumen terpusat.</p></div>
+<!-- 03 SOLUTION -->
+<section class="alt" id="solusi" aria-labelledby="h-sol"><div class="w">
+ <div class="sh reveal"><p class="eyebrow">Solusi</p><h2 id="h-sol">Satu AI Agent untuk Membantu Tim Anda Bekerja Lebih Cerdas.</h2><p class="sub">Saniscaya AI Agent membantu menghubungkan komunikasi pelanggan dengan proses bisnis perusahaan.</p></div>
+ <div class="g3 pill3">
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><p class="pnum">01 · Engage</p><h3>Layani Pelanggan Lebih Cepat</h3><p>Pertanyaan pelanggan dijawab dengan cepat dan konsisten, kebutuhannya digali, lalu diarahkan ke langkah berikutnya.</p><ul><li>Menjawab pertanyaan produk & layanan</li><li>Menggali kebutuhan dan menilai prospek</li><li>Mengalihkan ke tim saat diperlukan</li></ul></article>
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><p class="pnum">02 · Understand</p><h3>Pahami Kondisi Bisnis</h3><p>Jawaban disusun dari informasi bisnis yang Anda izinkan — bukan tebakan.</p><ul><li>Produk, harga, dan tier pelanggan</li><li>Stok atau kapasitas tim</li><li>Kebijakan, termin, dan status tagihan</li></ul></article>
+  <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></div><p class="pnum">03 · Execute</p><h3>Bantu Pekerjaan Berjalan</h3><p>Dari percakapan menjadi tindakan, dengan aturan dan persetujuan yang Anda tentukan.</p><ul><li>Menyiapkan penawaran & proposal</li><li>Meneruskan permintaan persetujuan</li><li>Mendukung order, invoice, dan follow-up</li></ul></article>
  </div>
 </div></section>
 
-<section><div class="w"><div class="final"><div><h2>Uji sendiri kecerdasannya.</h2><p>Berperan sebagai calon klien atau pelanggan — tanyakan harga, minta diskon, atau komplain. Lihat bagaimana agent menjawab dan menjaga aturan.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bp" style="background:#fff;color:var(--brand)" href="/app/studio?mode=jasa">✨ Buka Sales Agent Studio</a><a class="btn bs" href="/app/studio?mode=retail">Versi retail</a></div></div>
-<p class="note">Seluruh nama perusahaan, pelanggan, dan angka dalam demo adalah data contoh fiktif.</p></div></section>
+<!-- 04 HOW IT WORKS -->
+<section id="cara-kerja" aria-labelledby="h-flow"><div class="w">
+ <div class="sh center reveal"><p class="eyebrow">Cara kerja</p><h2 id="h-flow">Dari Chat Pertama Hingga Transaksi. Semua Terhubung.</h2><p class="sub center">Setiap langkah memakai data dan aturan yang sama — sehingga yang dijanjikan ke pelanggan sejalan dengan yang bisa dijalankan.</p></div>
+ <ol class="flow reveal" id="flow">
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><span class="fnum">01</span><b>Customer Inquiry</b><span>Pesan masuk dijawab cepat</span></div></li>
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><div><span class="fnum">02</span><b>Lead Qualification</b><span>Kebutuhan & potensi dinilai</span></div></li>
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div><div><span class="fnum">03</span><b>Business Data Check</b><span>Harga, stok, kapasitas dicek</span></div></li>
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div><div><span class="fnum">04</span><b>Quotation & Proposal</b><span>Penawaran disiapkan</span></div></li>
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><div><span class="fnum">05</span><b>Approval & Confirmation</b><span>Di luar batas → persetujuan</span></div></li>
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="13" height="10" rx="1"/><path d="M16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg></div><div><span class="fnum">06</span><b>Order & Execution</b><span>Order atau proyek berjalan</span></div></li>
+  <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><div><span class="fnum">07</span><b>Invoice & Payment Follow-up</b><span>Tagihan & pengingat</span></div></li>
+ </ol>
+</div></section>
 
-<footer><div class="w">© Saniscaya Studio · AI-native ERP & sales automation</div></footer>
+<!-- 05 USE CASES -->
+<section class="alt" id="use-case" aria-labelledby="h-uc"><div class="w">
+ <div class="sh reveal"><p class="eyebrow">Use case</p><h2 id="h-uc">Dirancang Mengikuti Cara Bisnis Anda Bekerja.</h2><p class="sub">Agent yang sama menyesuaikan perilakunya dengan model bisnis Anda — menjual produk dari stok, atau menjual jasa dan proyek.</p></div>
+ <div class="tabs" role="tablist" aria-label="Pilih jenis bisnis">
+  <button role="tab" id="tab-r" aria-controls="pan-r" aria-selected="true">Retail & Distribusi</button>
+  <button role="tab" id="tab-j" aria-controls="pan-j" aria-selected="false" tabindex="-1">Jasa & Proyek</button>
+ </div>
+ <div class="uc" role="tabpanel" id="pan-r" aria-labelledby="tab-r">
+  <div><p class="eyebrow" style="color:var(--teal)">Retail & Distribution</p><h3>Layani Pelanggan, Kelola Pesanan, dan Jaga Akurasi Informasi Produk.</h3><p class="sub" style="font-size:16px">Dari pertanyaan harga di WhatsApp sampai order yang siap diproses — dengan stok dan harga yang selalu sesuai data.</p>
+   <ul class="uclist"><li><i>1</i>Pertanyaan produk</li><li><i>2</i>Cek harga</li><li><i>3</i>Cek stok</li><li><i>4</i>Harga khusus pelanggan</li><li><i>5</i>Proses order</li><li><i>6</i>Otorisasi diskon</li></ul>
+   <div class="ctas" style="margin-top:22px"><a class="btn bp sm" href="/app/studio?mode=retail" data-track="demo_click" data-loc="usecase_retail">Coba demo retail →</a></div></div>
+  <div class="mock" aria-label="Contoh: daftar harga & stok"><h4>Contoh · cek produk untuk pelanggan</h4><table class="mt"><thead><tr><th>Produk</th><th class="n">Stok</th><th class="n">Harga (≥30 dus)</th></tr></thead><tbody><tr><td>Kopi Arabika 1kg</td><td class="n">85 dus</td><td class="n">Rp900.000</td></tr><tr><td>Gula Aren Cair 1L</td><td class="n">140 dus</td><td class="n">Rp510.000</td></tr><tr><td>Teh Melati 500g</td><td class="n"><span class="tag t-warn">18 dus</span></td><td class="n">Rp365.000</td></tr><tr><td>Susu UHT 1L</td><td class="n">60 dus</td><td class="n">Rp222.000</td></tr></tbody></table><p class="disc">Stok kurang → agent menawarkan pre-order, bukan menjanjikan barang yang tidak ada. Data contoh.</p></div>
+ </div>
+ <div class="uc" role="tabpanel" id="pan-j" aria-labelledby="tab-j" hidden>
+  <div><p class="eyebrow" style="color:var(--teal)">Services & Project-Based Business</p><h3>Dari Permintaan Penawaran Hingga Pengelolaan Proyek.</h3><p class="sub" style="font-size:16px">Untuk bisnis jasa, outsourcing, logistik, dan konstruksi — penawaran disusun dengan memperhitungkan kapasitas tim dan margin.</p>
+   <ul class="uclist"><li><i>1</i>Kualifikasi lead</li><li><i>2</i>Pengumpulan kebutuhan proyek</li><li><i>3</i>Bantuan penawaran & RAB</li><li><i>4</i>Cek sumber daya & kapasitas</li><li><i>5</i>Persetujuan proposal</li><li><i>6</i>Workflow proyek & penagihan</li></ul>
+   <div class="ctas" style="margin-top:22px"><a class="btn bp sm" href="/app/studio?mode=jasa" data-track="demo_click" data-loc="usecase_jasa">Coba demo jasa & proyek →</a></div></div>
+  <div class="mock" aria-label="Contoh: ringkasan penawaran jasa"><h4>Contoh · penawaran outsourcing</h4><table class="mt"><thead><tr><th>Komponen</th><th class="n">Jumlah</th><th class="n">Status</th></tr></thead><tbody><tr><td>Operator packing</td><td class="n">25 orang</td><td class="n"><span class="tag t-ok">Kapasitas cukup</span></td></tr><tr><td>Supervisor lapangan</td><td class="n">1 orang</td><td class="n"><span class="tag t-ok">Tersedia</span></td></tr><tr><td>Margin penawaran</td><td class="n">15%</td><td class="n"><span class="tag t-ok">Sesuai target</span></td></tr><tr><td>Permintaan diskon 8%</td><td class="n">—</td><td class="n"><span class="tag t-warn">Perlu persetujuan</span></td></tr></tbody></table><p class="disc">Data contoh.</p></div>
+ </div>
+</div></section>
+
+<!-- 06 GOVERNANCE -->
+<section id="kontrol" aria-labelledby="h-gov"><div class="w gov">
+ <div class="reveal"><p class="eyebrow">Kontrol & tata kelola</p><h2 id="h-gov" style="margin:10px 0 14px">AI Boleh Bekerja Cepat. Tetapi Bisnis Tetap Harus Berjalan Sesuai Aturan.</h2><p class="sub">Aturan bisnis Anda dipasang langsung pada agent. Saat sebuah permintaan melewati batas, agent berhenti dan meminta keputusan tim Anda.</p>
+  <div class="gcap">
+   <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><b>Margin Protection</b><span>Harga di bawah batas margin ditahan.</span></div></div>
+   <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div><div><b>Discount Authorization</b><span>Diskon di atas batas butuh persetujuan.</span></div></div>
+   <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/></svg></div><div><b>Stock & Capacity Validation</b><span>Tidak menjanjikan yang tidak tersedia.</span></div></div>
+   <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div><b>Credit & Receivable Checks</b><span>Order kredit dicek ke limit & piutang.</span></div></div>
+   <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><b>Human Takeover</b><span>Tim bisa mengambil alih kapan saja.</span></div></div>
+   <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><div><b>Activity & Audit Trail</b><span>Setiap tindakan agent tercatat.</span></div></div>
+  </div>
+  <p class="quote">Anda menentukan aturan. AI membantu menjalankannya. Tim Anda tetap memegang kendali.</p>
+ </div>
+ <div class="dash reveal" aria-label="Contoh tampilan persetujuan dan log aktivitas">
+  <div class="mock"><h4>Permintaan persetujuan</h4><div class="ap"><span class="tag t-warn" style="flex:none">Diskon</span><div style="flex:1"><b style="font-size:14.5px">Diskon 10% · order 35 dus gula aren</b><div style="font-size:13px;color:var(--muted);margin-top:3px">Batas tanpa persetujuan 5% · margin setelah diskon di bawah minimum. Saran agent: tawarkan 5% + ongkir gratis.</div><div class="apb" aria-hidden="true"><span class="mini ok">Setujui</span><span class="mini">Ubah</span><span class="mini">Tolak</span></div></div></div></div>
+  <div class="mock"><h4>Guardrail pada jawaban terakhir</h4><div class="row" style="padding:6px 0"><span>Stok tersedia</span><span class="tag t-ok">Lolos</span></div><div class="row" style="padding:6px 0"><span>Harga sesuai tier</span><span class="tag t-ok">Lolos</span></div><div class="row" style="padding:6px 0"><span>Diskon ≤ 5%</span><span class="tag t-warn">Butuh persetujuan</span></div><div class="row" style="padding:6px 0"><span>Limit kredit pelanggan</span><span class="tag t-ok">Lolos</span></div></div>
+  <div class="mock"><h4>Log aktivitas</h4><ul class="log"><li><time>09:12</time><span>Agent menjawab pertanyaan harga (WhatsApp)</span><span class="tag t-info">AI</span></li><li><time>09:13</time><span>Permintaan diskon 10% diteruskan ke manajer</span><span class="tag t-warn">Approval</span></li><li><time>09:20</time><span>Manajer menyetujui 5% + ongkir gratis</span><span class="tag t-ok">Manusia</span></li><li><time>09:21</time><span>Penawaran dikirim ke pelanggan</span><span class="tag t-info">AI</span></li></ul><p class="disc">Ilustrasi dengan data contoh.</p></div>
+ </div>
+</div></section>
+
+<!-- 07 INTEGRATIONS -->
+<section class="alt" id="integrasi" aria-labelledby="h-int"><div class="w">
+ <div class="sh reveal"><p class="eyebrow">Integrasi</p><h2 id="h-int">Bekerja dengan Tools yang Sudah Digunakan Bisnis Anda.</h2><p class="sub">Kami memulai dari sistem yang sudah Anda pakai. Status setiap integrasi kami sampaikan apa adanya, dan dipastikan kembali saat konsultasi.</p></div>
+ <div class="legend" aria-label="Keterangan status"><span><span class="st st-demo">Tersedia di demo</span> bisa dicoba sekarang</span><span><span class="st st-conf">Dapat dikonfigurasi</span> lewat proyek implementasi</span><span><span class="st st-plan">Direncanakan</span> dalam pengembangan</span></div>
+ <div class="g2" id="intGrid"></div>
+</div></section>
+
+<!-- 08 JOURNEY -->
+<section aria-labelledby="h-road"><div class="w">
+ <div class="sh reveal"><p class="eyebrow">Implementasi bertahap</p><h2 id="h-road">Tidak Perlu Mengotomasi Semuanya Sekaligus.</h2><p class="sub">Mulai dari bagian yang paling terasa manfaatnya, lalu kembangkan setelah tim Anda nyaman. Cakupan dan jadwal setiap tahap disepakati bersama.</p></div>
+ <div class="road">
+  <article class="card reveal"><p class="pnum">Phase 1</p><h3>AI Sales Foundation</h3><p>Agent mulai melayani pelanggan dengan pengetahuan bisnis Anda.</p><ul><li>Customer engagement</li><li>Knowledge base produk & layanan</li><li>Aturan dasar & pengalihan ke tim</li></ul></article>
+  <article class="card reveal"><p class="pnum">Phase 2</p><h3>Sales Process Automation</h3><p>Proses penjualan mulai berjalan lebih terstruktur.</p><ul><li>Lead qualification</li><li>Quotation & proposal</li><li>CRM & approval workflow</li></ul></article>
+  <article class="card reveal"><p class="pnum">Phase 3</p><h3>Connected Business Operations</h3><p>Penjualan terhubung dengan operasional dan keuangan.</p><ul><li>Integrasi ERP</li><li>Order workflow</li><li>Invoicing & payment monitoring</li></ul></article>
+ </div>
+</div></section>
+
+<!-- 09 OFFERING -->
+<section class="alt" id="penawaran" aria-labelledby="h-off"><div class="w">
+ <div class="sh reveal"><p class="eyebrow">Pilihan solusi</p><h2 id="h-off">Mulai dengan Solusi yang Sesuai Kebutuhan Bisnis Anda.</h2><p class="sub">Dua jalur, satu tujuan: tim Anda bekerja lebih ringan dengan kendali yang tetap di tangan Anda.</p></div>
+ <div class="off">
+  <article class="oc a reveal"><p class="k">Jalur A · Ready-to-Configure</p><h3>Ready-to-Configure AI Agent</h3><p class="tl">Mulai Menggunakan AI Tanpa Proyek Implementasi yang Kompleks.</p><ul><li>Konfigurasi AI Agent standar</li><li>Knowledge base produk & layanan</li><li>Penanganan pertanyaan pelanggan</li><li>Workflow standar</li><li>Integrasi yang didukung</li></ul><p class="fit"><b style="color:var(--ink)">Cocok untuk:</b> bisnis yang ingin mulai cepat dengan proses penjualan yang relatif standar. Model berlangganan, sesuai ketersediaan produk.</p><a class="btn bs" href="/app/studio" data-track="demo_click" data-loc="offer_a">Jelajahi Solusi AI Agent</a></article>
+  <article class="oc b reveal"><p class="k">Jalur B · Custom Implementation</p><h3>Custom AI Implementation</h3><p class="tl">AI yang Dibangun Mengikuti Cara Bisnis Anda Bekerja.</p><ul><li>Workflow AI sesuai proses Anda</li><li>Integrasi ERP / Odoo</li><li>Aturan bisnis khusus</li><li>Approval workflow</li><li>Otomasi operasional yang disesuaikan</li></ul><p class="fit"><b style="color:#fff">Cocok untuk:</b> bisnis dengan proses, sistem, atau aturan yang spesifik. Berbasis proyek implementasi; ketentuan komersial mengikuti cakupan.</p><a class="btn bp" style="background:#fff;color:var(--navy)" href="#konsultasi" data-track="consult_click" data-loc="offer_b">Diskusikan Kebutuhan Bisnis</a></article>
+ </div>
+</div></section>
+
+<!-- 10 FAQ -->
+<section id="faq" aria-labelledby="h-faq"><div class="w">
+ <div class="sh center reveal"><p class="eyebrow">FAQ</p><h2 id="h-faq">Pertanyaan yang Sering Diajukan</h2></div>
+ <div class="faq">
+  <details><summary>Apakah Saniscaya AI Agent hanya chatbot WhatsApp?</summary><p>Bukan. WhatsApp hanyalah salah satu kanal. Yang membedakan adalah keterhubungannya dengan data, aturan, dan workflow bisnis Anda — agent mengecek harga, stok atau kapasitas, menyiapkan penawaran, dan meneruskan keputusan penting ke tim Anda.</p></details>
+  <details><summary>Apakah harus menggunakan Odoo ERP?</summary><p>Tidak. Odoo adalah salah satu contoh sistem yang dapat diintegrasikan. Kami akan meninjau sistem yang sudah Anda gunakan — termasuk spreadsheet — dan menentukan pendekatan integrasi yang paling sesuai saat konsultasi.</p></details>
+  <details><summary>Apakah AI dapat mengakses data perusahaan?</summary><p>Hanya data yang Anda izinkan dan konfigurasikan. Anda menentukan informasi apa yang boleh dibaca agent (misalnya katalog, harga, stok) dan apa yang tidak boleh disampaikan ke pelanggan, seperti biaya internal atau margin.</p></details>
+  <details><summary>Apakah AI dapat memberikan diskon secara otomatis?</summary><p>Hanya dalam batas yang Anda tetapkan. Permintaan di atas batas tersebut tidak dijanjikan oleh agent — agent meneruskannya ke orang yang berwenang untuk disetujui atau ditolak.</p></details>
+  <details><summary>Apakah AI dapat menggantikan tim sales?</summary><p>Tidak, dan itu bukan tujuannya. Agent mengambil alih pekerjaan berulang — menjawab pertanyaan rutin, mengecek data, menyiapkan dokumen — sehingga tim sales punya lebih banyak waktu untuk negosiasi, hubungan pelanggan, dan keputusan.</p></details>
+  <details><summary>Apakah bisa dibuat sesuai kebutuhan bisnis saya?</summary><p>Bisa, melalui jalur Custom AI Implementation: workflow, aturan bisnis, dan integrasi disesuaikan dengan cara bisnis Anda bekerja.</p></details>
+  <details><summary>Berapa lama proses implementasinya?</summary><p>Tergantung cakupan dan kesiapan data serta sistem Anda. Karena implementasi bisa dimulai bertahap, kami menyepakati cakupan dan jadwal tahap pertama setelah memahami kebutuhan Anda dalam sesi konsultasi.</p></details>
+  <details><summary>Apakah ada demo sebelum menggunakan layanan?</summary><p>Ada. Anda bisa mencoba <a href="/app/studio" data-track="demo_click" data-loc="faq">live demo</a> sekarang juga — berperan sebagai pelanggan dan melihat bagaimana agent menjawab, mengecek data, dan meminta persetujuan. Kami juga bisa menjadwalkan demo terpandu dengan skenario bisnis Anda.</p></details>
+ </div>
+</div></section>
+
+<!-- KONSULTASI -->
+<section class="alt" id="konsultasi" aria-labelledby="h-cons"><div class="w cons">
+ <div class="reveal"><p class="eyebrow">Konsultasi</p><h2 id="h-cons" style="margin:10px 0 14px">Ceritakan Proses Bisnis Anda.</h2><p class="sub">Kami bantu memetakan bagian mana yang paling bernilai untuk dibantu AI terlebih dahulu — dan jalur mana yang paling sesuai: ready-to-configure atau custom implementation.</p>
+  <ul class="ind" style="flex-direction:column;gap:10px;margin-top:22px"><li><i aria-hidden="true">✓</i>Pemetaan proses penjualan & operasional</li><li><i aria-hidden="true">✓</i>Rekomendasi tahap awal yang realistis</li><li><i aria-hidden="true">✓</i>Demo terpandu dengan skenario bisnis Anda</li></ul></div>
+ <div class="card reveal" style="padding:28px">
+  <form id="consultForm" novalidate>
+   <div class="f2"><label>Nama<input name="nama" autocomplete="name" required></label><label>Perusahaan<input name="perusahaan" autocomplete="organization" required></label></div>
+   <div class="f2"><label>Jenis bisnis<select name="bisnis"><option>Distribusi & trading</option><option>Retail & grosir</option><option>Jasa bisnis</option><option>Proyek (konstruksi, outsourcing, logistik)</option><option>Lainnya</option></select></label><label>Minat<select name="minat"><option>Belum tahu — ingin konsultasi</option><option>Ready-to-Configure AI Agent</option><option>Custom AI Implementation</option></select></label></div>
+   <label>Kebutuhan atau tantangan utama<textarea name="kebutuhan" rows="4" placeholder="Contoh: pesan pelanggan banyak, tim sales kewalahan membuat penawaran…"></textarea></label>
+   <button class="btn bp" type="submit" data-track="consult_submit" data-loc="form">Jadwalkan Konsultasi Gratis</button>
+   <div class="fmsg" id="fmsg" role="status" aria-live="polite"></div>
+   <p class="fnote" id="fnote">Data Anda hanya dipakai untuk menindaklanjuti permintaan konsultasi ini.</p>
+  </form>
+ </div>
+</div></section>
+
+<!-- 11 FINAL CTA -->
+<section aria-labelledby="h-final" style="padding-bottom:0"><div class="w"><div class="final reveal">
+ <div><h2 id="h-final">Saatnya Membuat Bisnis Anda Bekerja Lebih Cerdas.</h2><p>Kurangi pekerjaan berulang. Percepat layanan pelanggan. Hubungkan penjualan dengan operasional.</p></div>
+ <div class="ctas"><a class="btn bp" href="/app/studio" data-track="demo_click" data-loc="final">Coba Live Demo →</a><a class="btn bs" href="#konsultasi" data-track="consult_click" data-loc="final">Jadwalkan Konsultasi Gratis</a></div>
+</div><p class="disc">Seluruh nama perusahaan, pelanggan, dan angka pada halaman ini dan di live demo adalah data contoh fiktif untuk ilustrasi.</p></div></section>
+</main>
+
+<footer><div class="w"><span><b>Saniscaya Studio</b> — Building Intelligent Business Solutions.</span><span>© <span id="yr"></span> Saniscaya Studio · <a href="/app/studio">Live demo</a></span></div></footer>
 
 <script>
-var DNA={jasa:{links:[['Proyek','/app/operasional?mode=jasa'],['SDM & payroll','/app/sdm?mode=jasa'],['Keuangan','/app/keuangan?mode=jasa']],list:[['👷','Kapasitas tim & armada','Sebelum menawar, agent mengecek tenaga, supervisor, truk yang masih tersedia.'],['🧮','RAB & margin otomatis','Biaya langsung, overhead, kontingensi — harga jual dijaga margin target.'],['🗓️','Timeline & plotting SDM','Deal closing langsung jadi proyek, tim terkunci, grup WA tim dibuat.'],['🧾','Termin, PPh 23 & BAST','Tagihan mengikuti progres; potongan PPh 23 dicocokkan saat pelunasan.']]},retail:{links:[['Stok & pengiriman','/app/operasional?mode=retail'],['Kanal online','/app/kanal?mode=retail'],['Keuangan','/app/keuangan?mode=retail']],list:[['📦','Stok riil per gudang','Agent hanya menawarkan barang yang tersedia; kekurangan jadi pre-order.'],['🏷️','Harga tier otomatis','Eceran, grosir, distributor — dipilih dari jumlah order.'],['🚚','Nota, surat jalan & ongkir','Order disetujui langsung jadi nota & jadwal kirim.'],['💳','Limit kredit & tempo','Order kredit dicek ke piutang dan limit pelanggan.']]}};
-function setD(d){document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.d===d)});var x=DNA[d];document.getElementById('dnaList').innerHTML=x.list.map(function(l){return '<div><span style="font-size:22px">'+l[0]+'</span><div><b>'+l[1]+'</b><span style="color:#344054">'+l[2]+'</span></div></div>'}).join('');document.getElementById('dnaLinks').innerHTML='<a href="/app/studio?mode='+d+'">Coba agent mode ini →</a>'+x.links.map(function(l){return '<a href="'+l[1]+'">'+l[0]+'</a>'}).join('')}
-document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){setD(b.dataset.d)}});setD('jasa');
-var SC=[['c','Selamat malam, pabrik kami di Cikarang butuh 25 operator packing mulai Januari. Bisa?','Pesan masuk 21:47'],['s','🧠 Cek kapasitas: 48 tenaga tersedia ✓ · rate card operator','Mengecek ERP…'],['a','Bisa, Bu 🙏 Tarif operator Rp7.150.000/orang/bulan (all-in BPJS, seragam, supervisi). 25 orang + 1 supervisor, mobilisasi 7–14 hari kerja — awal Januari aman.','Dijawab dalam 6 detik'],['c','Kalau kontrak 12 bulan bisa diskon 8%?','Negosiasi'],['s','🛡️ Diskon 8% > batas 5% · margin jadi ±8% → minta persetujuan','Guardrail aktif'],['a','Terima kasih Bu. Untuk 8% saya konfirmasikan dulu ke atasan ya, paling lambat besok pagi. Sambil menunggu, berkenan survei lokasi Kamis 10.00?','Menunggu persetujuan owner'],['s','✅ Owner menyetujui 5% + gratis 1 supervisor 3 bulan','Disetujui via WhatsApp'],['a','Kabar baik Bu 🙏 Kami bisa berikan 5% + supervisor gratis 3 bulan pertama. Penawaran resmi PDF saya kirim sekarang.','Proposal terkirim']];
-var box=document.getElementById('phb'),st=document.getElementById('phs'),i=0;
-function step(){if(i>=SC.length){setTimeout(function(){box.innerHTML='';i=0;step()},5200);return}var x=SC[i++],d=document.createElement('div');d.className='m '+x[0];d.textContent=x[1];box.appendChild(d);st.textContent=x[2];while(box.scrollHeight>box.clientHeight&&box.children.length>1)box.removeChild(box.firstChild);setTimeout(step,x[0]==='c'?1700:x[0]==='s'?1300:2600)}
-setTimeout(step,600);
+/* ===== KONFIGURASI — ubah di sini, tanpa menyentuh tata letak ===== */
+var CONFIG={
+ // Isi minimal salah satu agar form & tombol konsultasi berfungsi. Jangan isi dengan data palsu.
+ whatsapp:'',      // nomor bisnis format internasional tanpa +, contoh: '62812xxxxxxx'
+ email:'',         // contoh: 'halo@domainanda.com'
+ bookingUrl:'',    // contoh: tautan kalender untuk penjadwalan konsultasi
+ // Status integrasi: 'demo' = bisa dicoba di demo, 'conf' = dapat dikonfigurasi lewat implementasi, 'plan' = direncanakan.
+ integrations:[
+  ['Communication Channels',[['Web chat (live demo)','demo'],['WhatsApp Business Platform','conf'],['Email','conf'],['Telegram','plan']]],
+  ['Sales & Customer Channels',[['Pipeline CRM (di dalam demo)','demo'],['Lead capture dari form website','conf'],['Marketplace (Shopee, TikTok Shop)','plan']]],
+  ['Business Systems',[['Odoo ERP','conf'],['Spreadsheet (Google Sheets / Excel)','conf'],['ERP lain dengan API','conf']]],
+  ['Operational Tools',[['Dokumen penawaran & invoice (PDF)','demo'],['Google Calendar','plan'],['Mutasi bank','plan'],['E-signature & e-meterai','plan']]]
+ ]
+};
+/* ===== tracking: siap untuk Google Tag Manager / analytics (dataLayer) ===== */
+window.dataLayer=window.dataLayer||[];
+function track(ev,data){try{var o={event:ev};for(var k in data)o[k]=data[k];window.dataLayer.push(o)}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-track]');if(a&&a.tagName!=='BUTTON')track(a.getAttribute('data-track'),{location:a.getAttribute('data-loc')||'',href:a.getAttribute('href')||''})});
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* integrasi */
+var LBL={demo:'Tersedia di demo',conf:'Dapat dikonfigurasi',plan:'Direncanakan'};
+document.getElementById('intGrid').innerHTML=CONFIG.integrations.map(function(g){return '<article class="card ig reveal'+(g[0]==='Business Systems'?' feat':'')+'"><h3>'+g[0]+'</h3><ul>'+g[1].map(function(i){return '<li><span>'+i[0]+'</span><span class="st st-'+i[1]+'">'+LBL[i[1]]+'</span></li>'}).join('')+'</ul></article>'}).join('');
+/* tabs use case (aksesibel, panah kiri/kanan) */
+(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});track('usecase_tab',{tab:t.textContent})}
+ tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}})})})();
+/* animasi hero: chat ↔ dashboard */
+(function(){var els=[].slice.call(document.querySelectorAll('[data-s]')),step=0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){els.forEach(function(e){e.classList.add('on')});return}
+ function tick(){els.forEach(function(e){var s=+e.getAttribute('data-s');e.classList.toggle('on',s<=step)});step++;if(step>5){setTimeout(function(){step=0;els.forEach(function(e){e.classList.remove('on')});setTimeout(tick,500)},3200)}else setTimeout(tick,step===1?900:1500)}setTimeout(tick,400)})();
+/* alur cara kerja: sorot langkah bergantian */
+(function(){var li=[].slice.call(document.querySelectorAll('#flow li')),i=0;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){li.forEach(function(x,j){x.classList.toggle('act',j===i)});i=(i+1)%li.length},1400)})();
+/* reveal saat scroll */
+(function(){var r=[].slice.call(document.querySelectorAll('.reveal'));if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){io.observe(e)})})();
+/* form konsultasi: kirim via kontak yang dikonfigurasi, tanpa tujuan palsu */
+(function(){var f=document.getElementById('consultForm'),m=document.getElementById('fmsg');
+ if(!CONFIG.whatsapp&&!CONFIG.email&&!CONFIG.bookingUrl){document.getElementById('fnote').textContent='Kontak konsultasi sedang disiapkan. Sementara itu, Anda dapat mencoba live demo.'}
+ f.addEventListener('submit',function(e){e.preventDefault();var d={};[].forEach.call(f.elements,function(x){if(x.name)d[x.name]=x.value.trim()});
+  if(!d.nama||!d.perusahaan){m.className='fmsg show warn';m.textContent='Mohon isi nama dan perusahaan.';return}
+  var txt='Halo Saniscaya, saya '+d.nama+' dari '+d.perusahaan+' ('+d.bisnis+'). Minat: '+d.minat+'.'+(d.kebutuhan?' Kebutuhan: '+d.kebutuhan:'');
+  track('consult_submit',{bisnis:d.bisnis,minat:d.minat,channel:CONFIG.whatsapp?'whatsapp':CONFIG.email?'email':CONFIG.bookingUrl?'booking':'none'});
+  if(CONFIG.whatsapp){window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(txt),'_blank','noopener');m.className='fmsg show ok';m.textContent='WhatsApp terbuka dengan pesan Anda — tinggal tekan kirim.';return}
+  if(CONFIG.email){location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Konsultasi Saniscaya AI Agent — '+d.perusahaan)+'&body='+encodeURIComponent(txt);m.className='fmsg show ok';m.textContent='Aplikasi email Anda terbuka dengan pesan yang sudah terisi.';return}
+  if(CONFIG.bookingUrl){window.open(CONFIG.bookingUrl,'_blank','noopener');return}
+  m.className='fmsg show warn';m.innerHTML='Kontak konsultasi belum tersedia di halaman ini. Silakan <a href="/app/studio">coba live demo</a> terlebih dahulu.'})})();
 </script>
 </body>
 </html>
