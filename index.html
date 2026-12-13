@@ -365,7 +365,7 @@ footer b{color:var(--ink)}
 <!-- KONSULTASI -->
 <section class="alt" id="konsultasi" aria-labelledby="h-cons"><div class="w cons">
  <div class="reveal"><p class="eyebrow">Konsultasi</p><h2 id="h-cons" style="margin:10px 0 14px">Ceritakan Proses Bisnis Anda.</h2><p class="sub">Kami bantu memetakan bagian mana yang paling bernilai untuk dibantu AI terlebih dahulu — dan jalur mana yang paling sesuai: ready-to-configure atau custom implementation.</p>
-  <ul class="ind" style="flex-direction:column;gap:10px;margin-top:22px"><li><i aria-hidden="true">✓</i>Pemetaan proses penjualan & operasional</li><li><i aria-hidden="true">✓</i>Rekomendasi tahap awal yang realistis</li><li><i aria-hidden="true">✓</i>Demo terpandu dengan skenario bisnis Anda</li></ul></div>
+  <ul class="ind" style="flex-direction:column;gap:10px;margin-top:22px"><li><i aria-hidden="true">✓</i>Pemetaan proses penjualan & operasional</li><li><i aria-hidden="true">✓</i>Rekomendasi tahap awal yang realistis</li><li><i aria-hidden="true">✓</i>Demo terpandu dengan skenario bisnis Anda</li></ul><div id="direct" class="ctas" style="margin-top:24px"></div></div>
  <div class="card reveal" style="padding:28px">
   <form id="consultForm" novalidate>
    <div class="f2"><label>Nama<input name="nama" autocomplete="name" required></label><label>Perusahaan<input name="perusahaan" autocomplete="organization" required></label></div>
@@ -373,7 +373,7 @@ footer b{color:var(--ink)}
    <label>Kebutuhan atau tantangan utama<textarea name="kebutuhan" rows="4" placeholder="Contoh: pesan pelanggan banyak, tim sales kewalahan membuat penawaran…"></textarea></label>
    <button class="btn bp" type="submit" data-track="consult_submit" data-loc="form">Jadwalkan Konsultasi Gratis</button>
    <div class="fmsg" id="fmsg" role="status" aria-live="polite"></div>
-   <p class="fnote" id="fnote">Data Anda hanya dipakai untuk menindaklanjuti permintaan konsultasi ini.</p>
+   <p class="fnote" id="fnote">Tombol di atas membuka WhatsApp dengan pesan yang sudah terisi — tinggal tekan kirim. Data Anda hanya dipakai untuk menindaklanjuti permintaan konsultasi ini.</p>
   </form>
  </div>
 </div></section>
@@ -385,14 +385,14 @@ footer b{color:var(--ink)}
 </div><p class="disc">Seluruh nama perusahaan, pelanggan, dan angka pada halaman ini dan di live demo adalah data contoh fiktif untuk ilustrasi.</p></div></section>
 </main>
 
-<footer><div class="w"><span><b>Saniscaya Studio</b> — Building Intelligent Business Solutions.</span><span>© <span id="yr"></span> Saniscaya Studio · <a href="/app/studio">Live demo</a></span></div></footer>
+<footer><div class="w"><span><b>Saniscaya Studio</b> — Building Intelligent Business Solutions.</span><span>© <span id="yr"></span> Saniscaya Studio · <a href="/app/studio">Live demo</a> · <a href="https://wa.me/6282229335366" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="footer">WhatsApp</a> · <a href="mailto:saniscayacorp@gmail.com" data-track="contact_email" data-loc="footer">saniscayacorp@gmail.com</a></span></div></footer>
 
 <script>
 /* ===== KONFIGURASI — ubah di sini, tanpa menyentuh tata letak ===== */
 var CONFIG={
  // Isi minimal salah satu agar form & tombol konsultasi berfungsi. Jangan isi dengan data palsu.
- whatsapp:'',      // nomor bisnis format internasional tanpa +, contoh: '62812xxxxxxx'
- email:'',         // contoh: 'halo@domainanda.com'
+ whatsapp:'6282229335366', // nomor bisnis format internasional tanpa +, contoh: '62812xxxxxxx'
+ email:'saniscayacorp@gmail.com', // contoh: 'halo@domainanda.com'
  bookingUrl:'',    // contoh: tautan kalender untuk penjadwalan konsultasi
  // Status integrasi: 'demo' = bisa dicoba di demo, 'conf' = dapat dikonfigurasi lewat implementasi, 'plan' = direncanakan.
  integrations:[
@@ -420,6 +420,8 @@ document.getElementById('intGrid').innerHTML=CONFIG.integrations.map(function(g)
 (function(){var li=[].slice.call(document.querySelectorAll('#flow li')),i=0;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){li.forEach(function(x,j){x.classList.toggle('act',j===i)});i=(i+1)%li.length},1400)})();
 /* reveal saat scroll */
 (function(){var r=[].slice.call(document.querySelectorAll('.reveal'));if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){io.observe(e)})})();
+/* kontak langsung (hanya tampil bila dikonfigurasi) */
+(function(){var h='';if(CONFIG.whatsapp)h+='<a class="btn bp sm" href="https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Halo Saniscaya, saya ingin konsultasi tentang AI Agent untuk bisnis saya.')+'" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="konsultasi">WhatsApp kami</a>';if(CONFIG.email)h+='<a class="btn bs sm" href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Konsultasi Saniscaya AI Agent')+'" data-track="contact_email" data-loc="konsultasi">'+CONFIG.email+'</a>';document.getElementById('direct').innerHTML=h})();
 /* form konsultasi: kirim via kontak yang dikonfigurasi, tanpa tujuan palsu */
 (function(){var f=document.getElementById('consultForm'),m=document.getElementById('fmsg');
  if(!CONFIG.whatsapp&&!CONFIG.email&&!CONFIG.bookingUrl){document.getElementById('fnote').textContent='Kontak konsultasi sedang disiapkan. Sementara itu, Anda dapat mencoba live demo.'}

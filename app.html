@@ -477,6 +477,8 @@ input[type=range]{width:100%;accent-color:var(--brand)}
  .studio{grid-template-columns:1fr}
  .studio .stchat{height:560px}.studio .stside{height:auto;max-height:640px}
 }
+.msg.h{background:#e3f3ff;align-self:flex-end;border-top-right-radius:3px}
+.msg.h .who{color:#0b6b35}
 </style>
 </head>
 <body>
@@ -1284,7 +1286,7 @@ function vHunter(){
    (L.sent?'<div class="sentlist">'+L.sent.map(function(x){return x.doc?'<a data-act="doc" data-id="'+x.doc+'">📎 '+x.label+'</a>':'<span>✓ '+x.label+'</span>'}).join('')+(L.meet?'<span>📅 '+L.meet.split(' · ').slice(0,2).join(' ')+'</span>':'')+'</div>':'')+'<div class="acts">'+a+'</div></div>'});
  return h+'</div><p class="note" style="margin-top:14px">🔐 Alur: <b>Cari</b> (agent) → <b>Kualifikasi</b> (agent memberi skor & alasan) → <b>Siap dihubungi</b> (keputusan Anda) → <b>Outreach</b> (agent menyiapkan, Anda menyetujui). Tidak ada pesan keluar tanpa persetujuan — aman dari blokir WhatsApp & sesuai UU PDP.</p>';
 }
-function msgHtml(m){if(m.f==='s')return '<div class="msg s">'+m.t+'</div>';var at='';if(m.att){var x=S.docs.filter(function(y){return y.id===m.att})[0];if(x)at='<div><span class="att" data-act="doc" data-id="'+x.id+'">📎 '+x.type+' · '+x.no+'</span></div>'}return '<div class="msg '+m.f+'">'+(m.f==='a'?'<span class="who">Sani · AI Agent</span>':'')+esc(m.t).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')+at+'<span class="tm">'+(m.tm||'')+(m.f==='a'?' ✓✓':'')+'</span></div>'}
+function msgHtml(m){if(m.f==='s')return '<div class="msg s">'+m.t+'</div>';var at='';if(m.att){var x=S.docs.filter(function(y){return y.id===m.att})[0];if(x)at='<div><span class="att" data-act="doc" data-id="'+x.id+'">📎 '+x.type+' · '+x.no+'</span></div>'}return '<div class="msg '+m.f+'">'+(m.f==='a'?'<span class="who">Sani · AI Agent</span>':m.f==='h'?'<span class="who">👤 Tim (manusia)</span>':'')+esc(m.t).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')+at+'<span class="tm">'+(m.tm||'')+(m.f==='a'?' ✓✓':'')+'</span></div>'}
 function vInbox(){
  var list,t,isR=S.dna==='retail';
  if(isR){list=S.retail.threads;t=thr(S.active.retail)||list[0]}else{list=S.jasa.deals;t=deal(S.active.jasa)||list[0]}
@@ -1735,7 +1737,7 @@ function vChanInbox(cid){
  var bar='<div class="card chbar"><button class="btn sm" data-act="chan" data-v="">← Semua kanal</button><div class="ci2 k-'+c.k+'" style="width:34px;height:34px;font-size:17px">'+c.ico+'</div><div style="flex:1;min-width:180px"><b>'+esc(c.n)+'</b><div class="small muted">'+esc(c.num)+(c.role?' · '+esc(c.role):'')+'</div></div>'+(cid!=='all'?'<span class="small muted">Mode agent:</span><select class="inp" data-chmode="'+cid+'" style="width:auto">'+['Otomatis penuh','Otomatis + persetujuan','Hanya draf (disetujui)','Pantau + ringkas'].map(function(m){return '<option'+(m===c.mode?' selected':'')+'>'+m+'</option>'}).join('')+'</select>':'')+'</div>';
  if(!list.length)return bar+'<div class="card empty"><b>Belum ada percakapan di kanal ini</b>Percakapan muncul begitu ada pesan masuk atau outreach yang Anda setujui dikirim lewat kanal ini.</div>';
  var t=anyThread(S.active[S.dna]);if(!t||list.indexOf(t)<0)t=list[0];S.active[S.dna]=t.id;
- var tl='<div class="card col tl"><div class="ch" style="margin:0;padding:12px 12px 8px"><h3>Percakapan · '+list.length+'</h3><span class="pill p-ok">● Agent aktif</span></div><div class="tlist">'+list.map(function(x){var last=x.msgs[x.msgs.length-1]||{t:''},sn=strip(last.t);var tag=x.kind==='deal'?pill(x.stage,x.won?'p-ok':x.stage==='Masuk'?'p-warn':'p-info'):x.hero?(x.stage>=3?pill('Closing','p-ok'):pill('Baru','p-warn')):x.lead?pill('Lead','p-info'):x.rec?pill('Klien','p-teal'):pill('Info','p-gray');
+ var tl='<div class="card col tl"><div class="ch" style="margin:0;padding:12px 12px 8px"><h3>Percakapan · '+list.length+'</h3><span class="pill p-ok">● Agent aktif</span></div><div class="tlist">'+list.map(function(x){var last=x.msgs[x.msgs.length-1]||{t:''},sn=strip(last.t);var tag=x.studio?pill('Studio AI','p-teal'):x.kind==='deal'?pill(x.stage,x.won?'p-ok':x.stage==='Masuk'?'p-warn':'p-info'):x.hero?(x.stage>=3?pill('Closing','p-ok'):pill('Baru','p-warn')):x.lead?pill('Lead','p-info'):x.rec?pill('Klien','p-teal'):pill('Info','p-gray');
   return '<div class="titem '+(x===t?'on':'')+'" data-act="thread" data-id="'+x.id+'"><div class="av">'+(x.ico||ini(tName(x)))+'</div><div style="min-width:0;flex:1"><span class="tn">'+esc(tName(x))+(x.unread?'<span class="dotun"></span>':'')+'</span><div style="display:flex;gap:5px;align-items:center;margin:2px 0">'+chn(x.ch)+tag+'</div><div class="ts">'+esc(sn)+'</div></div></div>'}).join('')+'</div></div>';
  var body=t.msgs.map(msgHtml).join('')+(t.typing?'<div class="typing"><span></span><span></span><span></span></div>':''),foot='',side='';
  if(t.kind==='deal'){foot=nextStep(t)?'<span class="hint">Langkah berikutnya ada di panel <b>Deal Workspace</b> →</span>':'<span class="hint">✅ Deal end-to-end selesai — pantau di <a href="#" data-act="nav" data-v="ops">Proyek</a> & <a href="#" data-act="nav" data-v="fin">Keuangan</a>.</span>';side=sideJasa(t)}
@@ -2162,7 +2164,7 @@ A.stPlaySave=function(){var T=ST(),P=T.play;$$('[data-pl]').forEach(function(el)
 A.stNew=function(){openW({t:'stnew'})};
 W.stnew={init:function(w){w.k=PERSONA[S.dna][0].k},render:function(w){var P=PERSONA[S.dna];
  return{title:'🎭 Simulasi baru — pilih peran Anda',sub:'Anda berperan sebagai kontak; agent menjawab dengan data ERP mode '+(S.dna==='jasa'?'Jasa':'Retail'),wide:true,body:'<div class="optg">'+P.map(function(p){return '<label class="opt'+(w.k===p.k?' on':'')+'"><input type="radio" name="pk" data-radio="k" value="'+p.k+'"'+(w.k===p.k?' checked':'')+'><div><b>'+p.ico+' '+esc(p.n)+' — '+esc(p.org)+'</b><span>'+esc(p.role)+' · '+esc(p.ch)+'</span></div></label>'}).join('')+'</div><p class="small muted" style="margin-top:10px">Untuk pelanggan lama, agent otomatis mengenali kontak dari CRM: riwayat proyek/order, tagihan, dan limit kredit ikut dipertimbangkan.</p>',foot:cancel()+'<div class="r"><button class="btn pri lg" data-act="wCommit">Mulai percakapan →</button></div>'}},
- commit:function(w){var T=ST(),p=PERSONA[S.dna].filter(function(x){return x.k===w.k})[0],id='cv-'+(T.seq++);dl('demo_start',{persona:p.k});T.convs.unshift({id:id,p:p,name:p.org==='(anonim)'?p.n:p.org.replace(/ \(.*\)$/,''),status:'Simulasi',score:p.crm?30:60,stage:'Lead baru',mine:true,msgs:[],approvals:[]});T.sel=id;T.tab='think';closeW();S.view='studio';render();var el=$('#stTxt');if(el)el.focus()}};
+ commit:function(w){var T=ST(),p=PERSONA[S.dna].filter(function(x){return x.k===w.k})[0],id='cv-'+(T.seq++),nm0=p.org==='(anonim)'?p.n:p.org.replace(/ \(.*\)$/,''),dup=T.convs.filter(function(c){return c.name===nm0||c.name.indexOf(nm0+' #')===0}).length;dl('demo_start',{persona:p.k});T.convs.unshift({id:id,p:p,name:dup?nm0+' #'+(dup+1):nm0,status:'Simulasi',score:p.crm?30:60,stage:'Lead baru',mine:true,msgs:[],approvals:[]});T.sel=id;T.tab='think';closeW();S.view='studio';render();var el=$('#stTxt');if(el)el.focus()}};
 // percakapan masuk otomatis saat Studio pertama dibuka (simulasi lalu lintas)
 function stAutoPlay(){var T=ST();if(T.played)return;T.played=true;var dna=S.dna,P=PERSONA[dna],p=dna==='jasa'?{k:'auto',ico:'🏥',n:'Bpk. Yusuf',org:'RS Harapan Sehat (Depok)',role:'Lead baru · Kabag Umum',ch:'WhatsApp',crm:'Nomor tidak dikenal (lead baru dari Google Ads).',hint:[]}:{k:'auto',ico:'🍰',n:'Kak Melly',org:'Melly Cake House (Sidoarjo)',role:'Lead baru · pemilik bakery',ch:'WhatsApp',crm:'Nomor tidak dikenal (lead baru dari Instagram Ads).',hint:[]};
  var c={id:'cv-auto',p:p,name:p.org.replace(/ \(.*\)$/,''),status:'AI mengetik…',score:40,stage:'Lead baru',auto:true,unread:1,msgs:[],approvals:[]};
@@ -2220,13 +2222,36 @@ function vSetting(){var isJ=S.dna==='jasa',X=D(),c=S.cfg[S.dna],t=S.setTab||'age
  return h}
 A.intTest=function(d){toast('⏳ Menguji '+d.n+'…');setTimeout(function(){if(/AI model/.test(d.n)){aiCheck();toast(S.ai.st==='live'?'✓ AI terhubung':'AI memakai mode cadangan')}else toast('✓ '+d.n+' terhubung (respons 142 ms)');addLog('🔌','Uji koneksi '+d.n)},700)};
 
+/* =================== v6.1 · STUDIO → PIPELINE CRM & INBOX =================== */
+var STUDIO_LINK={jasa:{duta:'c-duta',sinar:'c-sinar'},retail:{berkah:'t-berkah',senja:'c-senja'}};
+var STUDIO_LINE={jasa:{hrd:'Outsourcing',logi:'Trucking',kons:'Konstruksi',auto:'Outsourcing',li:'Trucking',free:'Belum diketahui'},retail:{kafe:'Kafe & kedai kopi',reseller:'Reseller online',auto:'Bakery & dessert',free:'Belum diketahui'}};
+var STG_OF={'Lead baru':0,'Kualifikasi':1,'Penawaran':3,'Negosiasi':4,'Closing':4,'Layanan pelanggan':1,'Penagihan':1,'Komplain':1};
+function stLinked(c){return(STUDIO_LINK[S.dna]||{})[c.p.k]||null}
+function stQuoteVal(c){for(var i=c.msgs.length-1;i>=0;i--){var q=c.msgs[i].quote;if(q&&q.items&&q.items.length)return q.items.reduce(function(a,it){return a+(+it.qty||0)*(+it.price||0)},0)}return 0}
+function stThread(c){return{id:c.id,studio:c,name:c.name,who:c.p.n+' · '+c.p.role,ch:c.p.ch,chId:({jasa:{duta:'wa2',sinar:'wa2'},retail:{senja:'wa2'}}[S.dna]||{})[c.p.k]||chIdOf(c.p.ch),msgs:c.msgs,unread:c.unread,ico:c.p.ico,recId:stLinked(c)||c.id}}
+var chIdOf0=chIdOf;chIdOf=function(ch){return{'Web chat':'web','Instagram DM':'ig','TikTok DM':'tiktok','LinkedIn':'li'}[ch]||chIdOf0(ch)};
+var allThreads0=allThreads;allThreads=function(){var base=allThreads0();if(!S.studio)return base;return ST().convs.filter(function(c){return c.msgs.length}).map(stThread).concat(base)};
+var recIdFor0=recIdFor;recIdFor=function(t){if(t.studio)return t.recId;return recIdFor0(t)};
+var recs0=recs;recs=function(){var out=recs0();if(!S.studio)return out;var X=D();
+ ST().convs.forEach(function(c){if(!c.msgs.length||stLinked(c))return;var first=c.msgs.filter(function(m){return m.f==='c'})[0]||c.msgs[0],lastTh=null;for(var i=c.msgs.length-1;i>=0;i--)if(c.msgs[i].th){lastTh=c.msgs[i].th;break}
+  var city=(/\(([^)]+)\)/.exec(c.p.org)||[0,'—'])[1],stg=STG_OF[c.stage]!=null?STG_OF[c.stage]:1,pend=(c.approvals||[]).filter(function(a){return a.st==='pending'}).length;
+  c.acts=[{d:dS(0),tm:first.tm||'',ic:'💬',t:'Percakapan masuk via '+c.p.ch+' — dilayani Sales Agent (Studio)'}].concat((c.approvals||[]).map(function(a){return{d:dS(0),tm:a.tm||'',ic:a.st==='pending'?'⏸️':a.st==='ok'?'✅':'✕',t:'Persetujuan '+a.type+': '+a.summary+(a.st==='pending'?' (menunggu)':a.st==='ok'?' — disetujui':' — ditolak')}})).concat(c.human?[{d:dS(0),tm:'',ic:'✋',t:'Diambil alih tim manusia'}]:[]);
+  out.push({id:c.id,kind:'studio',obj:c,name:c.name,city:city,line:STUDIO_LINE[S.dna][c.p.k]||'Belum diketahui',src:'Sales Agent · '+c.p.ch,val:stQuoteVal(c),score:c.score,stg:stg,reg:0,regTm:first.tm||'',upd:0,pic:c.p.n,picRole:c.p.role.split(' · ').slice(-1)[0],ch:c.p.ch,sig:lastTh&&lastTh.intent?'Niat: '+lastTh.intent:'Percakapan dari Studio',need:lastTh&&lastTh.facts&&lastTh.facts.length?lastTh.facts.join(', '):'—',size:'—',contact:c.p.ch,pend:pend})});
+ out.forEach(function(r){if(r.kind==='studio'){var hs=logHits(r.name);r.hits=hs;r.updTxt=hs.length?'Hari ini '+hs[0].tm:'Hari ini';r.updN=1;r.bill=billOf(r.name)}});return out};
+var nextAct0=nextAct;nextAct=function(r){if(r.kind==='studio'){var c=r.obj;if(r.pend)return['Putuskan '+r.pend+' permintaan persetujuan di Studio','studio'];if(c.human)return['Percakapan sedang ditangani tim — lanjutkan di Studio','studio'];return[r.stg>=3?'Kirim penawaran resmi & jadwalkan meeting':'Lanjutkan kualifikasi — agent sedang menangani','studio']}return nextAct0(r)};
+var l360go0=A.l360go;A.l360go=function(d){if(d.v==='studio'){closeW();S.view='studio';var T=ST();T.sel=d.id;T.tab=(T.convs.filter(function(c){return c.id===d.id})[0]||{}).approvals&&conv(d.id).approvals.some(function(a){return a.st==='pending'})?'ap':'think';render();window.scrollTo(0,0);return}l360go0(d)};
+var thread0=A.thread;A.thread=function(d){var c=S.studio&&conv(d.id);if(c)c.unread=0;thread0(d)};
+var sendMsg0=A.sendMsg;A.sendMsg=function(d){var c=S.studio&&conv(d.id);if(!c)return sendMsg0(d);var el=$('#qreply'),v=el&&el.value.trim();if(!v){toast('Tulis pesan dulu');return}c.msgs.push({f:'h',t:v,tm:clock()});addLog('👤','Tim membalas manual ke '+c.name+' dari Inbox');render()};
+A.stOpen=function(d){A.l360go({v:'studio',id:d.id})};
+var sideGen0=sideGen;sideGen=function(t,L){var h=sideGen0(t,L);if(t.studio){var c=t.studio,p=(c.approvals||[]).filter(function(a){return a.st==='pending'}).length;h='<div class="box" style="border-color:#c9cff3;background:#fafbff"><h4>✨ Dari Sales Agent Studio</h4><div class="small">Percakapan ini dilayani agent dan otomatis tercatat di Pipeline CRM.'+(p?' <b>'+p+' persetujuan menunggu.</b>':'')+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-act="stOpen" data-id="'+c.id+'">Buka di Studio</button></div></div>'+h}return h};
+
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 function v6init(){mdInit();studioInit();cfgSync();S.view='studio';S.mdTab='svc';S.setTab='agent';fromURL()}
 aiCheck();
 
 /* =================== EVENTS =================== */
 document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='A')e.preventDefault();var a=el.getAttribute('data-act');
- var free={stSel:1,stTab:1,stWhy:1,stHint:1,stSend:1,stSendH:1,stTake:1,stAp:1,stPlaySave:1,stNew:1,mdTab:1,setTab:1,intTest:1,chan:1,l360:1,fset:1,fsort:1,fdir:1,goPipe:1,hideBanner:1,hrTab:1,finTab:1,opsTab:1,attOpen:1,attF:1,payPer:1,payM:1,slipOpen:1,invView:1,hist:1,actv:1,actvNav:1,wagOpen:1,custRec:1,chat:1,nav:1,sub:1,openLog:1,closeAll:1,closeW:1,doc:1,thread:1,pdf:1,print:1,wTab:1,wGo:1,wCommit:1,qNurture:1,qReady:1};
+ var free={stOpen:1,stSel:1,stTab:1,stWhy:1,stHint:1,stSend:1,stSendH:1,stTake:1,stAp:1,stPlaySave:1,stNew:1,mdTab:1,setTab:1,intTest:1,chan:1,l360:1,fset:1,fsort:1,fdir:1,goPipe:1,hideBanner:1,hrTab:1,finTab:1,opsTab:1,attOpen:1,attF:1,payPer:1,payM:1,slipOpen:1,invView:1,hist:1,actv:1,actvNav:1,wagOpen:1,custRec:1,chat:1,nav:1,sub:1,openLog:1,closeAll:1,closeW:1,doc:1,thread:1,pdf:1,print:1,wTab:1,wGo:1,wCommit:1,qNurture:1,qReady:1};
  if(S.busy&&!free[a]){toast('Agent sedang bekerja… tunggu sebentar');return}if(el.disabled)return;if(A[a])A[a](el.dataset)});
 document.addEventListener('change',function(e){var el=e.target,w=S.w;if(!w)return;
  if(el.hasAttribute('data-arr')){var arr=getP(w,el.getAttribute('data-arr')),i=arr.indexOf(el.value);if(el.checked&&i<0)arr.push(el.value);if(!el.checked&&i>-1)arr.splice(i,1);renderW();return}
