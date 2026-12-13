@@ -1,7 +1,8 @@
 # Saniscaya AI Agent — Demo
 
-Demo interaktif AI sales agent + ERP (mode Retail/Distribusi dan Jasa/Proyek): Lead Hunter, Pipeline CRM, Inbox Omnichannel multi-WhatsApp, proyek & grup WA tim, SDM (absensi, kontrak, payroll + PPh 21, exit), invoice e-sign & rekonsiliasi bank, serta manajemen dokumen.
+- `/` — landing page
+- `/app/studio` — Sales Agent Studio (AI live via Vercel AI Gateway, fallback otomatis)
+- `/app/leads`, `/app/inbox`, `/app/pipeline`, `/app/operasional`, `/app/sdm`, `/app/keuangan`, `/app/dokumen`, `/app/dashboard`, `/app/master`, `/app/setting`
+- `?mode=jasa|retail` memilih DNA bisnis.
 
-Satu file statis (`index.html`), tanpa build. Semua data adalah **data contoh fiktif**.
-
-© Saniscaya Studio
+`api/chat.js` memanggil Claude lewat Vercel AI Gateway dengan OIDC proyek (tanpa API key). Semua data adalah data contoh fiktif.
