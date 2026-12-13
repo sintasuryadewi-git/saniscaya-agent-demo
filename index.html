@@ -6,7 +6,7 @@
 <title>Saniscaya AI Agent | AI Sales & Business Automation untuk Bisnis Indonesia</title>
 <meta name="description" content="Bantu bisnis melayani pelanggan lebih cepat dan mengotomasi proses penjualan dengan Saniscaya AI Agent. Terhubung dengan data bisnis, ERP, dan workflow operasional.">
 <link rel="canonical" href="https://saniscaya-agent-demo.vercel.app/">
-<meta name="theme-color" content="#101a3d">
+<meta name="theme-color" content="#0a1147">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Saniscaya AI Agent">
@@ -20,10 +20,10 @@
 <meta name="twitter:title" content="Saniscaya AI Agent — AI Sales & Business Automation">
 <meta name="twitter:description" content="Layani lebih banyak pelanggan tanpa menambah beban tim. Terhubung dengan data & aturan bisnis Anda.">
 <meta name="twitter:image" content="https://saniscaya-agent-demo.vercel.app/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233340c4'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/brand/favicon-64.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Saniscaya AI Agent","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI agent untuk penjualan dan operasional bisnis yang terhubung dengan data, aturan, dan workflow perusahaan.","publisher":{"@type":"Organization","name":"Saniscaya Studio"},"inLanguage":"id"}</script>
 <style>
-:root{--ink:#0b1226;--ink2:#2f3a52;--muted:#5f6b80;--line:#e3e7ee;--line2:#eef1f5;--bg:#f6f7fa;--brand:#3340c4;--brand2:#2632a6;--brandsoft:#eef0ff;--teal:#0f8f83;--tealsoft:#e6f5f3;--green:#12a150;--greensoft:#e9f7ef;--amber:#b86e0b;--ambersoft:#fdf4e6;--red:#c4321f;--redsoft:#fcecea;--navy:#0e1738;--r:16px}
+:root{--ink:#0a1147;--ink2:#2c3656;--muted:#5d6886;--line:#e1e6f0;--line2:#edf1f7;--bg:#f5f8fd;--brand:#1342e0;--brand2:#0a2fb8;--brandsoft:#ecf2ff;--cyan:#00b8f5;--grad:linear-gradient(120deg,#0a2fb8 0%,#1d5bff 55%,#00c2ff 100%);--teal:#0f8f83;--tealsoft:#e6f5f3;--green:#12a150;--greensoft:#e9f7ef;--amber:#b86e0b;--ambersoft:#fdf4e6;--red:#c4321f;--redsoft:#fcecea;--navy:#0a1147;--r:16px}
 [hidden]{display:none!important}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -205,12 +205,107 @@ footer b{color:var(--ink)}
 @media (max-width:700px){.w{padding:0 18px}section{padding:68px 0}h1{font-size:34px}h2{font-size:28px}.lead{font-size:16.5px}.g4,.g3,.g2,.road,.off,.gcap,.uclist,.f2{grid-template-columns:1fr}
  .pvgrid{grid-template-columns:1fr}.pvchat{border-right:0;border-bottom:1px solid var(--line2)}.hero{padding:44px 0 56px}.ctas .btn{width:100%}.navcta .bs{display:none}
  .final{padding:40px 24px;border-radius:20px}.final h2{font-size:28px}.road{gap:28px}.oc{padding:24px}.tabs{display:flex}.tabs button{flex:1}}
+/* ===== Brand layer: Saniscaya ===== */
+.logo img{height:40px;width:auto;display:block}
+.prod{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--grad);border-radius:99px;padding:3px 9px;margin-left:2px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand)}
+.eyebrow:before{content:"";width:16px;height:16px;background:url(/brand/saniscaya-mark.png) center/contain no-repeat;flex:none}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* CTA utama: gradien + glow + kilau */
+.bp{position:relative;overflow:hidden;background:var(--grad);background-size:140% 100%;box-shadow:0 10px 28px rgba(19,66,224,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .4s,transform .15s,box-shadow .2s}
+.bp:hover{background:var(--grad);background-size:140% 100%;background-position:100% 0;box-shadow:0 14px 34px rgba(19,66,224,.45),0 0 0 4px rgba(0,184,245,.18)}
+.bp:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,62%{left:-60%}82%,100%{left:130%}}
+.bp .arr{display:inline-block;transition:transform .2s}.bp:hover .arr{transform:translateX(4px)}
+.cta-main{padding:16px 26px;font-size:16px;border-radius:14px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 8px;margin-right:2px}
+.live i{width:7px;height:7px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 0 rgba(125,255,176,.7);animation:pulse 1.8s infinite;font-style:normal}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,255,176,.7)}70%{box-shadow:0 0 0 8px rgba(125,255,176,0)}100%{box-shadow:0 0 0 0 rgba(125,255,176,0)}}
+.bs{border-width:1.5px}.bs:hover{border-color:var(--brand);color:var(--brand);background:#fff}
+.bwa{background:#16a34a;color:#fff;box-shadow:0 8px 22px rgba(22,163,74,.3)}.bwa:hover{background:#12873d}
+/* latar: hero */
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(800px 420px at 88% 8%,rgba(0,194,255,.16),transparent 62%),
+ radial-gradient(700px 520px at 62% 92%,rgba(29,91,255,.12),transparent 60%),
+ radial-gradient(600px 380px at 0% 0%,rgba(10,47,184,.07),transparent 60%),#f8faff}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(10,17,71,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,17,71,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hero:after{content:"";position:absolute;right:-120px;top:-60px;width:620px;height:620px;background:url(/brand/saniscaya-mark.png) center/contain no-repeat;opacity:.07;transform:rotate(-8deg);pointer-events:none}
+.hero .w{position:relative;z-index:1}
+.hbrand{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;box-shadow:0 4px 14px rgba(10,17,71,.06);margin-bottom:18px}
+.hbrand img{height:22px;width:auto}
+.hbrand span{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+.pvwrap{position:relative}
+.pvwrap:before{content:"";position:absolute;inset:-2px;border-radius:22px;background:var(--grad);opacity:.55;filter:blur(18px);z-index:0}
+.pv{position:relative;z-index:1;border:1px solid rgba(19,66,224,.18)}
+.pvbar img{height:16px;width:auto;margin-left:6px}
+.badge-float{position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 14px 34px rgba(10,17,71,.14);font-size:12.5px;font-weight:700;display:flex;gap:9px;align-items:center;animation:float 5s ease-in-out infinite}
+.badge-float img{width:26px;height:26px}
+.badge-float small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.bf1{left:-38px;bottom:-26px}.bf2{right:-20px;top:-22px;animation-delay:-2.5s}
+.bf2 b{color:var(--green)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* latar section */
+.sec-dots{position:relative}
+.sec-dots:before{content:"";position:absolute;right:0;top:0;width:420px;height:320px;background-image:radial-gradient(rgba(19,66,224,.16) 1.4px,transparent 1.4px);background-size:18px 18px;-webkit-mask-image:linear-gradient(225deg,#000,transparent 70%);mask-image:linear-gradient(225deg,#000,transparent 70%);pointer-events:none}
+.alt{background:linear-gradient(180deg,#f3f7ff 0%,#f8fbff 100%);position:relative;overflow:hidden}
+.alt:before{content:"";position:absolute;left:-200px;top:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,255,.12),transparent 65%);pointer-events:none}
+.alt>.w{position:relative}
+.dark{background:radial-gradient(900px 400px at 80% 0%,rgba(0,194,255,.16),transparent 60%),radial-gradient(800px 500px at 10% 100%,rgba(29,91,255,.22),transparent 60%),#0a1147;color:#fff;position:relative;overflow:hidden}
+.dark:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 80%);pointer-events:none}
+.dark>.w{position:relative}
+.dark h2{color:#fff}.dark .sub{color:#b9c3e6}.dark .eyebrow{color:#7fdcff}
+.dark .flow:before{background:linear-gradient(90deg,#1d5bff,#00c2ff);box-shadow:0 0 14px rgba(0,194,255,.6)}
+.dark .fdot{background:#111a5c;border-color:#2b3a8f;color:#8fd8ff}
+.dark .flow li.act .fdot{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 0 6px rgba(0,194,255,.15),0 10px 24px rgba(0,194,255,.35)}
+.dark .flow b{color:#fff}.dark .flow span{color:#aeb8dc}.dark .fnum{color:#6f7cb5}
+.wm{position:relative;overflow:hidden}
+.wm:after{content:"";position:absolute;left:-140px;bottom:-120px;width:460px;height:460px;background:url(/brand/saniscaya-mark.png) center/contain no-repeat;opacity:.05;transform:rotate(12deg);pointer-events:none}
+.wm>.w{position:relative;z-index:1}
+/* kartu */
+.card{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,17,71,.08);border-color:#cfdafc}
+.pill3 .card{border-top:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:1px solid transparent;border-top-width:3px}
+.ico{background:linear-gradient(135deg,#e8f0ff,#e0f7ff)}
+.oc.b{background:radial-gradient(500px 260px at 100% 0%,rgba(0,194,255,.25),transparent 60%),linear-gradient(160deg,#0a1147,#0f2280);border:1px solid #23339a;box-shadow:0 20px 50px rgba(10,17,71,.25)}
+.ribbon{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.r1{background:var(--brandsoft);color:var(--brand)}.r2{background:var(--grad);color:#fff}
+/* konsultasi */
+.cons-sec{background:radial-gradient(700px 360px at 100% 0%,rgba(0,194,255,.14),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(19,66,224,.10),transparent 60%),#f4f8ff}
+#consultForm .bp{width:100%;padding:16px}
+/* banner akhir */
+.final{background:radial-gradient(700px 400px at 100% 0%,rgba(0,194,255,.45),transparent 60%),linear-gradient(120deg,#0a1147 0%,#0f2a9e 55%,#1d5bff 100%);box-shadow:0 30px 70px rgba(10,17,71,.3)}
+.final:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.final:after{content:"";position:absolute;right:-60px;bottom:-90px;width:380px;height:380px;background:url(/brand/saniscaya-mark.png) center/contain no-repeat;opacity:.18;transform:rotate(-10deg);pointer-events:none}
+.final>*{position:relative;z-index:1}
+.final .flogo{height:46px;width:auto;margin-bottom:18px}
+.final .bp{background:#fff;color:#0a1147;box-shadow:0 10px 30px rgba(0,194,255,.45)}.final .bp:hover{background:#fff;box-shadow:0 14px 36px rgba(0,194,255,.6),0 0 0 4px rgba(255,255,255,.2)}
+.final .bp:after{background:linear-gradient(100deg,transparent,rgba(19,66,224,.18),transparent)}
+/* footer */
+footer{background:#0a1147;color:#b9c3e6;border-top:0;margin-top:96px}
+footer .w{align-items:center}footer b{color:#fff}footer a{color:#dfe6ff}
+footer .flog{height:34px;width:auto;display:block;margin-bottom:8px}
+/* CTA melayang */
+.fab-wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:99px;padding:12px 16px;box-shadow:0 12px 28px rgba(22,163,74,.4);transition:transform .2s}
+.fab-wa:hover{transform:translateY(-2px)}
+.fab-wa svg{width:20px;height:20px}
+.mbar{display:none}
+@media (max-width:1060px){.bf1{left:8px;bottom:-18px}.bf2{right:8px}.hero:after{width:420px;height:420px;right:-160px}}
+@media (max-width:700px){
+ .logo img{height:32px}.prod{display:none}
+ .badge-float{display:none}
+ .fab-wa{display:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+ .mbar.show{transform:none}.mbar .btn{flex:1;padding:12px 10px;font-size:14px}
+ footer{padding-bottom:90px}
+ .final .flogo{height:36px}
+}
+@media (prefers-reduced-motion:reduce){.bp:after,.live i,.badge-float{animation:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="nav"><div class="w">
- <a class="logo" href="/" aria-label="Saniscaya AI Agent — beranda"><span class="mark" aria-hidden="true">S</span><span>Saniscaya AI Agent<small>by Saniscaya Studio</small></span></a>
+ <a class="logo" href="/" aria-label="Saniscaya — beranda"><img src="/brand/saniscaya-logo.png" alt="Saniscaya — PT Saniscaya Episentrum Teknologi" width="168" height="44"><span class="prod">AI Agent</span></a>
  <nav class="menu" aria-label="Navigasi utama"><a href="#solusi">Solusi</a><a href="#cara-kerja">Cara Kerja</a><a href="#use-case">Use Case</a><a href="#kontrol">Kontrol</a><a href="#penawaran">Penawaran</a><a href="#faq">FAQ</a></nav>
  <div class="navcta"><a class="btn bs sm" href="#konsultasi" data-track="consult_click" data-loc="nav">Konsultasi</a><a class="btn bp sm" href="/app/studio" data-track="demo_click" data-loc="nav">Coba Live Demo</a></div>
 </div></header>
@@ -219,15 +314,15 @@ footer b{color:var(--ink)}
 <!-- 01 HERO -->
 <section class="hero" aria-labelledby="h-hero"><div class="w">
  <div>
-  <p class="eyebrow">AI Sales Agent · Business Automation</p>
-  <h1 id="h-hero">Bisnis Anda Bisa Melayani Lebih Banyak Pelanggan. Tanpa Harus Menambah Beban Tim.</h1>
+  <div class="hbrand"><img src="/brand/saniscaya-mark.png" alt="" width="22" height="22"><span>AI Sales Agent · Business Automation</span></div>
+  <h1 id="h-hero">Bisnis Anda Bisa Melayani Lebih Banyak Pelanggan. <span class="grad-text">Tanpa Harus Menambah Beban Tim.</span></h1>
   <p class="lead">Kenalkan Saniscaya AI Agent — asisten bisnis berbasis AI yang membantu merespons pelanggan, memahami produk dan harga, menyiapkan penawaran, hingga mendukung proses transaksi dengan data dan aturan bisnis Anda.</p>
   <p class="support">Bukan sekadar chatbot. AI yang memahami bagaimana bisnis Anda bekerja.</p>
-  <div class="ctas"><a class="btn bp" href="/app/studio" data-track="demo_click" data-loc="hero">Coba Live Demo <span aria-hidden="true">→</span></a><a class="btn bs" href="#konsultasi" data-track="consult_click" data-loc="hero">Konsultasikan Kebutuhan Bisnis Anda</a></div>
+  <div class="ctas"><a class="btn bp cta-main" href="/app/studio" data-track="demo_click" data-loc="hero"><span class="live" aria-hidden="true"><i></i>LIVE</span>Coba Live Demo <span class="arr" aria-hidden="true">→</span></a><a class="btn bs cta-main" href="#konsultasi" data-track="consult_click" data-loc="hero">Konsultasikan Kebutuhan Bisnis Anda</a></div>
   <ul class="ind"><li><i aria-hidden="true">✓</i>Terhubung dengan data bisnis</li><li><i aria-hidden="true">✓</i>Keputusan penting tetap dalam kendali manusia</li><li><i aria-hidden="true">✓</i>Bisa dicoba langsung, tanpa daftar</li></ul>
  </div>
- <figure class="pv" style="margin:0" aria-label="Ilustrasi: percakapan pelanggan yang terhubung dengan dashboard bisnis">
-  <div class="pvbar"><span></span><span></span><span></span><b>Saniscaya AI Agent · Distribusi</b></div>
+ <div class="pvwrap"><div class="badge-float bf2" aria-hidden="true">✓ <span>Stok dicek<small>langsung dari data bisnis</small></span></div><div class="badge-float bf1" aria-hidden="true"><img src="/brand/saniscaya-mark.png" alt=""><span>Saniscaya AI Agent<small>guardrail &amp; persetujuan aktif</small></span></div><figure class="pv" style="margin:0" aria-label="Ilustrasi: percakapan pelanggan yang terhubung dengan dashboard bisnis">
+  <div class="pvbar"><span></span><span></span><span></span><img src="/brand/saniscaya-mark.png" alt="" width="16" height="16"><b style="margin-left:4px">Saniscaya AI Agent · Distribusi</b></div>
   <div class="pvgrid">
    <div class="pvchat" aria-hidden="true"><div class="pvlbl">Percakapan pelanggan</div>
     <div class="bub c" data-s="0">Halo, gula aren cair 1L ada? Saya butuh 35 dus, kirim ke Surabaya.</div>
@@ -242,11 +337,11 @@ footer b{color:var(--ink)}
    </div>
   </div>
   <figcaption class="pvnote">Ilustrasi dengan data contoh fiktif — coba percakapan yang sesungguhnya di live demo.</figcaption>
- </figure>
+ </figure></div>
 </div></section>
 
 <!-- 02 PROBLEM -->
-<section aria-labelledby="h-prob"><div class="w">
+<section class="sec-dots" aria-labelledby="h-prob"><div class="w">
  <div class="sh reveal"><p class="eyebrow">Tantangan</p><h2 id="h-prob">Bisnis Berkembang, Tetapi Proses Kerjanya Masih Terlalu Bergantung pada Manusia.</h2><p class="sub">Semakin banyak pelanggan, semakin banyak pekerjaan yang harus ditangani. Tim sales harus membalas pesan, mengecek stok, menghitung harga, membuat penawaran, dan melakukan follow-up.</p></div>
  <div class="g4 prob">
   <article class="card reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Pelanggan Menunggu Terlalu Lama</h3><p>Pesan yang masuk saat tim sibuk atau di luar jam kerja baru dibalas berjam-jam kemudian — sementara pelanggan sudah bertanya ke tempat lain.</p></article>
@@ -267,7 +362,7 @@ footer b{color:var(--ink)}
 </div></section>
 
 <!-- 04 HOW IT WORKS -->
-<section id="cara-kerja" aria-labelledby="h-flow"><div class="w">
+<section class="dark" id="cara-kerja" aria-labelledby="h-flow"><div class="w">
  <div class="sh center reveal"><p class="eyebrow">Cara kerja</p><h2 id="h-flow">Dari Chat Pertama Hingga Transaksi. Semua Terhubung.</h2><p class="sub center">Setiap langkah memakai data dan aturan yang sama — sehingga yang dijanjikan ke pelanggan sejalan dengan yang bisa dijalankan.</p></div>
  <ol class="flow reveal" id="flow">
   <li><div class="fdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><span class="fnum">01</span><b>Customer Inquiry</b><span>Pesan masuk dijawab cepat</span></div></li>
@@ -302,7 +397,7 @@ footer b{color:var(--ink)}
 </div></section>
 
 <!-- 06 GOVERNANCE -->
-<section id="kontrol" aria-labelledby="h-gov"><div class="w gov">
+<section class="wm" id="kontrol" aria-labelledby="h-gov"><div class="w gov">
  <div class="reveal"><p class="eyebrow">Kontrol & tata kelola</p><h2 id="h-gov" style="margin:10px 0 14px">AI Boleh Bekerja Cepat. Tetapi Bisnis Tetap Harus Berjalan Sesuai Aturan.</h2><p class="sub">Aturan bisnis Anda dipasang langsung pada agent. Saat sebuah permintaan melewati batas, agent berhenti dan meminta keputusan tim Anda.</p>
   <div class="gcap">
    <div class="gc"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><b>Margin Protection</b><span>Harga di bawah batas margin ditahan.</span></div></div>
@@ -329,7 +424,7 @@ footer b{color:var(--ink)}
 </div></section>
 
 <!-- 08 JOURNEY -->
-<section aria-labelledby="h-road"><div class="w">
+<section class="sec-dots" aria-labelledby="h-road"><div class="w">
  <div class="sh reveal"><p class="eyebrow">Implementasi bertahap</p><h2 id="h-road">Tidak Perlu Mengotomasi Semuanya Sekaligus.</h2><p class="sub">Mulai dari bagian yang paling terasa manfaatnya, lalu kembangkan setelah tim Anda nyaman. Cakupan dan jadwal setiap tahap disepakati bersama.</p></div>
  <div class="road">
   <article class="card reveal"><p class="pnum">Phase 1</p><h3>AI Sales Foundation</h3><p>Agent mulai melayani pelanggan dengan pengetahuan bisnis Anda.</p><ul><li>Customer engagement</li><li>Knowledge base produk & layanan</li><li>Aturan dasar & pengalihan ke tim</li></ul></article>
@@ -342,8 +437,8 @@ footer b{color:var(--ink)}
 <section class="alt" id="penawaran" aria-labelledby="h-off"><div class="w">
  <div class="sh reveal"><p class="eyebrow">Pilihan solusi</p><h2 id="h-off">Mulai dengan Solusi yang Sesuai Kebutuhan Bisnis Anda.</h2><p class="sub">Dua jalur, satu tujuan: tim Anda bekerja lebih ringan dengan kendali yang tetap di tangan Anda.</p></div>
  <div class="off">
-  <article class="oc a reveal"><p class="k">Jalur A · Ready-to-Configure</p><h3>Ready-to-Configure AI Agent</h3><p class="tl">Mulai Menggunakan AI Tanpa Proyek Implementasi yang Kompleks.</p><ul><li>Konfigurasi AI Agent standar</li><li>Knowledge base produk & layanan</li><li>Penanganan pertanyaan pelanggan</li><li>Workflow standar</li><li>Integrasi yang didukung</li></ul><p class="fit"><b style="color:var(--ink)">Cocok untuk:</b> bisnis yang ingin mulai cepat dengan proses penjualan yang relatif standar. Model berlangganan, sesuai ketersediaan produk.</p><a class="btn bs" href="/app/studio" data-track="demo_click" data-loc="offer_a">Jelajahi Solusi AI Agent</a></article>
-  <article class="oc b reveal"><p class="k">Jalur B · Custom Implementation</p><h3>Custom AI Implementation</h3><p class="tl">AI yang Dibangun Mengikuti Cara Bisnis Anda Bekerja.</p><ul><li>Workflow AI sesuai proses Anda</li><li>Integrasi ERP / Odoo</li><li>Aturan bisnis khusus</li><li>Approval workflow</li><li>Otomasi operasional yang disesuaikan</li></ul><p class="fit"><b style="color:#fff">Cocok untuk:</b> bisnis dengan proses, sistem, atau aturan yang spesifik. Berbasis proyek implementasi; ketentuan komersial mengikuti cakupan.</p><a class="btn bp" style="background:#fff;color:var(--navy)" href="#konsultasi" data-track="consult_click" data-loc="offer_b">Diskusikan Kebutuhan Bisnis</a></article>
+  <article class="oc a reveal"><span class="ribbon r1">⚡ Cepat dimulai</span><p class="k">Jalur A · Ready-to-Configure</p><h3>Ready-to-Configure AI Agent</h3><p class="tl">Mulai Menggunakan AI Tanpa Proyek Implementasi yang Kompleks.</p><ul><li>Konfigurasi AI Agent standar</li><li>Knowledge base produk & layanan</li><li>Penanganan pertanyaan pelanggan</li><li>Workflow standar</li><li>Integrasi yang didukung</li></ul><p class="fit"><b style="color:var(--ink)">Cocok untuk:</b> bisnis yang ingin mulai cepat dengan proses penjualan yang relatif standar. Model berlangganan, sesuai ketersediaan produk.</p><a class="btn bp" href="/app/studio" data-track="demo_click" data-loc="offer_a">Jelajahi Solusi AI Agent <span class="arr" aria-hidden="true">→</span></a></article>
+  <article class="oc b reveal"><span class="ribbon r2">★ Paling disesuaikan</span><p class="k">Jalur B · Custom Implementation</p><h3>Custom AI Implementation</h3><p class="tl">AI yang Dibangun Mengikuti Cara Bisnis Anda Bekerja.</p><ul><li>Workflow AI sesuai proses Anda</li><li>Integrasi ERP / Odoo</li><li>Aturan bisnis khusus</li><li>Approval workflow</li><li>Otomasi operasional yang disesuaikan</li></ul><p class="fit"><b style="color:#fff">Cocok untuk:</b> bisnis dengan proses, sistem, atau aturan yang spesifik. Berbasis proyek implementasi; ketentuan komersial mengikuti cakupan.</p><a class="btn bp" href="#konsultasi" data-track="consult_click" data-loc="offer_b">Diskusikan Kebutuhan Bisnis <span class="arr" aria-hidden="true">→</span></a></article>
  </div>
 </div></section>
 
@@ -363,7 +458,7 @@ footer b{color:var(--ink)}
 </div></section>
 
 <!-- KONSULTASI -->
-<section class="alt" id="konsultasi" aria-labelledby="h-cons"><div class="w cons">
+<section class="cons-sec" id="konsultasi" aria-labelledby="h-cons"><div class="w cons">
  <div class="reveal"><p class="eyebrow">Konsultasi</p><h2 id="h-cons" style="margin:10px 0 14px">Ceritakan Proses Bisnis Anda.</h2><p class="sub">Kami bantu memetakan bagian mana yang paling bernilai untuk dibantu AI terlebih dahulu — dan jalur mana yang paling sesuai: ready-to-configure atau custom implementation.</p>
   <ul class="ind" style="flex-direction:column;gap:10px;margin-top:22px"><li><i aria-hidden="true">✓</i>Pemetaan proses penjualan & operasional</li><li><i aria-hidden="true">✓</i>Rekomendasi tahap awal yang realistis</li><li><i aria-hidden="true">✓</i>Demo terpandu dengan skenario bisnis Anda</li></ul><div id="direct" class="ctas" style="margin-top:24px"></div></div>
  <div class="card reveal" style="padding:28px">
@@ -380,12 +475,14 @@ footer b{color:var(--ink)}
 
 <!-- 11 FINAL CTA -->
 <section aria-labelledby="h-final" style="padding-bottom:0"><div class="w"><div class="final reveal">
- <div><h2 id="h-final">Saatnya Membuat Bisnis Anda Bekerja Lebih Cerdas.</h2><p>Kurangi pekerjaan berulang. Percepat layanan pelanggan. Hubungkan penjualan dengan operasional.</p></div>
- <div class="ctas"><a class="btn bp" href="/app/studio" data-track="demo_click" data-loc="final">Coba Live Demo →</a><a class="btn bs" href="#konsultasi" data-track="consult_click" data-loc="final">Jadwalkan Konsultasi Gratis</a></div>
+ <div><img class="flogo" src="/brand/saniscaya-logo-white.png" alt="Saniscaya" width="138" height="46"><h2 id="h-final">Saatnya Membuat Bisnis Anda Bekerja Lebih Cerdas.</h2><p>Kurangi pekerjaan berulang. Percepat layanan pelanggan. Hubungkan penjualan dengan operasional.</p></div>
+ <div class="ctas"><a class="btn bp cta-main" href="/app/studio" data-track="demo_click" data-loc="final">Coba Live Demo <span class="arr" aria-hidden="true">→</span></a><a class="btn bs cta-main" href="#konsultasi" data-track="consult_click" data-loc="final">Jadwalkan Konsultasi Gratis</a></div>
 </div><p class="disc">Seluruh nama perusahaan, pelanggan, dan angka pada halaman ini dan di live demo adalah data contoh fiktif untuk ilustrasi.</p></div></section>
 </main>
 
-<footer><div class="w"><span><b>Saniscaya Studio</b> — Building Intelligent Business Solutions.</span><span>© <span id="yr"></span> Saniscaya Studio · <a href="/app/studio">Live demo</a> · <a href="https://wa.me/6282229335366" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="footer">WhatsApp</a> · <a href="mailto:saniscayacorp@gmail.com" data-track="contact_email" data-loc="footer">saniscayacorp@gmail.com</a></span></div></footer>
+<footer><div class="w"><span><img class="flog" src="/brand/saniscaya-logo-white.png" alt="Saniscaya — PT Saniscaya Episentrum Teknologi" width="102" height="34"><b>Saniscaya Studio</b> — Building Intelligent Business Solutions.</span><span>© <span id="yr"></span> Saniscaya Studio · <a href="/app/studio">Live demo</a> · <a href="https://wa.me/6282229335366" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="footer">WhatsApp</a> · <a href="mailto:saniscayacorp@gmail.com" data-track="contact_email" data-loc="footer">saniscayacorp@gmail.com</a></span></div></footer>
+<a class="fab-wa" id="fabwa" href="https://wa.me/6282229335366?text=Halo%20Saniscaya%2C%20saya%20ingin%20konsultasi%20tentang%20AI%20Agent%20untuk%20bisnis%20saya." target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="floating"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3z"/></svg>Konsultasi via WhatsApp</a>
+<div class="mbar" id="mbar" aria-label="Aksi cepat"><a class="btn bp" href="/app/studio" data-track="demo_click" data-loc="mobile_bar">Coba Live Demo</a><a class="btn bwa" href="https://wa.me/6282229335366" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="mobile_bar">WhatsApp</a></div>
 
 <script>
 /* ===== KONFIGURASI — ubah di sini, tanpa menyentuh tata letak ===== */
@@ -418,10 +515,12 @@ document.getElementById('intGrid').innerHTML=CONFIG.integrations.map(function(g)
  function tick(){els.forEach(function(e){var s=+e.getAttribute('data-s');e.classList.toggle('on',s<=step)});step++;if(step>5){setTimeout(function(){step=0;els.forEach(function(e){e.classList.remove('on')});setTimeout(tick,500)},3200)}else setTimeout(tick,step===1?900:1500)}setTimeout(tick,400)})();
 /* alur cara kerja: sorot langkah bergantian */
 (function(){var li=[].slice.call(document.querySelectorAll('#flow li')),i=0;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){li.forEach(function(x,j){x.classList.toggle('act',j===i)});i=(i+1)%li.length},1400)})();
+/* bilah CTA mobile muncul setelah hero */
+(function(){var b=document.getElementById('mbar'),h=document.querySelector('.hero');window.addEventListener('scroll',function(){var y=h.getBoundingClientRect().bottom;b.classList.toggle('show',y<0&&window.innerHeight+window.scrollY<document.body.scrollHeight-260)},{passive:true})})();
 /* reveal saat scroll */
 (function(){var r=[].slice.call(document.querySelectorAll('.reveal'));if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){io.observe(e)})})();
 /* kontak langsung (hanya tampil bila dikonfigurasi) */
-(function(){var h='';if(CONFIG.whatsapp)h+='<a class="btn bp sm" href="https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Halo Saniscaya, saya ingin konsultasi tentang AI Agent untuk bisnis saya.')+'" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="konsultasi">WhatsApp kami</a>';if(CONFIG.email)h+='<a class="btn bs sm" href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Konsultasi Saniscaya AI Agent')+'" data-track="contact_email" data-loc="konsultasi">'+CONFIG.email+'</a>';document.getElementById('direct').innerHTML=h})();
+(function(){var h='';if(CONFIG.whatsapp)h+='<a class="btn bwa sm" href="https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Halo Saniscaya, saya ingin konsultasi tentang AI Agent untuk bisnis saya.')+'" target="_blank" rel="noopener" data-track="contact_whatsapp" data-loc="konsultasi">WhatsApp kami</a>';if(CONFIG.email)h+='<a class="btn bs sm" href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Konsultasi Saniscaya AI Agent')+'" data-track="contact_email" data-loc="konsultasi">'+CONFIG.email+'</a>';document.getElementById('direct').innerHTML=h})();
 /* form konsultasi: kirim via kontak yang dikonfigurasi, tanpa tujuan palsu */
 (function(){var f=document.getElementById('consultForm'),m=document.getElementById('fmsg');
  if(!CONFIG.whatsapp&&!CONFIG.email&&!CONFIG.bookingUrl){document.getElementById('fnote').textContent='Kontak konsultasi sedang disiapkan. Sementara itu, Anda dapat mencoba live demo.'}
