@@ -102,13 +102,16 @@ module.exports = async (req, res) => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       const msg = (j && j.error && (j.error.message || j.error)) || ('HTTP ' + r.status);
+      console.error('AI Gateway error', r.status, JSON.stringify(j).slice(0, 500));
       return res.status(502).json({ error: 'AI Gateway: ' + clip(msg, 300), fallback: true });
     }
     const text = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
     const out = parseJSON(text);
+    console.log('AI ok', Date.now() - t0, 'ms', JSON.stringify(j.usage || {}));
     out.reply = clip(out.reply, 1500);
     return res.status(200).json({ ok: true, out, ms: Date.now() - t0, model: MODEL, usage: j.usage || null });
   } catch (e) {
+    console.error('AI fetch failed', e.message);
     return res.status(502).json({ error: 'Gagal menghubungi AI: ' + clip(e.message, 200), fallback: true });
   }
 };
